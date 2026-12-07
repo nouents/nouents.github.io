@@ -164,7 +164,18 @@
     "sha256": "e97fdb20432934b47d10fb2f692a71ae2f148db80467df93e9d9c7deae478844",
     "bytes": 160877
    },
-   "figures": []
+   "figures": [
+    {
+     "url": "/encyclopedia/NOU-2026-023/figarray-e97fdb20432934b47d10fb2f692a71ae2f148db80467df93e9d9c7deae478844.png",
+     "sha256": "745e04eb0fcfaee64aea6420c13e0de698c810e94232b89d2fa3d7bed7fd921e",
+     "bytes": 43709
+    },
+    {
+     "url": "/encyclopedia/NOU-2026-023/figlaw-e97fdb20432934b47d10fb2f692a71ae2f148db80467df93e9d9c7deae478844.png",
+     "sha256": "06d0a3b7b7e2e58729e0b55a7f8cb6d6167408cccebb8a1f22be55af301042bc",
+     "bytes": 81784
+    }
+   ]
   },
   {
    "paper_id": "NOU-2026-024",
