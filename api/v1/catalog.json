@@ -11,6 +11,7 @@
    "label": "Mathematics",
    "url": "/encyclopedia/#mathematics",
    "papers": [
+    "NOU-2026-019",
     "NOU-2026-020",
     "NOU-2026-029",
     "NOU-2026-030",
@@ -18,7 +19,6 @@
     "NOU-2026-023",
     "NOU-2026-024",
     "NOU-2026-025",
-    "NOU-2026-019",
     "NOU-2026-021",
     "NOU-2026-017",
     "NOU-2026-018"
@@ -29,6 +29,8 @@
    "label": "Papers and Articles",
    "url": "/encyclopedia/#publications",
    "papers": [
+    "NOU-2026-031",
+    "NOU-2026-027",
     "NOU-2026-026",
     "NOU-2026-016",
     "NOU-2026-013",
@@ -49,6 +51,22 @@
   }
  ],
  "papers": [
+  {
+   "paper_id": "NOU-2026-019",
+   "title": "When $+1$ Meets Multiplication: Why Two Tame Logical Definitions Collide to Create Controlled Irregularity in the Primes",
+   "authors": "raeschent",
+   "date": "2026-12-01",
+   "subject": "math.NT, math.LO, math.HO",
+   "abstract": "Addition on the whole numbers begins as a simple logical definition — repeated application of the successor step $+1$ — and multiplication begins as repeated addition. Why, then, does introducing multiplication bring the prime numbers into existence and surround them with an irregularity that looks like chance yet never escapes a strict $\\sqrt{x}$ boundary? Mathematical logic gives an exact diagnosis. In 1929 Mojżesz Presburger proved that first-order logic with addition alone is complete, decidable, and ultimately periodic; in 1930 Thoralf Skolem proved that first-order logic with multiplication alone is also complete and decidable, treating numbers as calm, independent prime-exponent vectors blind to prime sizes. Conflict erupts at the exact moment repetition count is promoted from a fixed constant to a variable multiplier $x \\times y$, coupling a one-dimensional additive line to an infinite-dimensional lattice of incommensurable prime logarithms through the distributive law. Four closed-loop numerical experiments with positive and falsifying controls make both sides of that collision visible: (1) swapping the primes $2 \\leftrightarrow 3$ preserves $100\\%$ of purely multiplicative structure across $59{,}993$ integers while collapsing the primality of $n+1$ from $100\\%$ down to $10.13\\%$; (2) because $\\gcd(n, n+1) = 1$, every single $+1$ step wipes out $100\\%$ of a number's prime factors across $999{,}999$ consecutive transitions, forcing an average of $7.25$ prime-exponent edits per step; (3) each stage of Eratosthenes' sieve is strictly periodic under $+$, yet its primorial period $P_k$ grows exponentially while its exact horizon $p_{k+1}^2$ grows only quadratically, completing less than one cycle from $p_4=7$ onward and only $1.49 \\times 10^{-7}$ of one cycle by $p_{10}=29$; and (4) Euler's product ties the primes to the integers, whose exact unit spacing ($|\\lfloor x \\rfloor - x| \\le 1$) gives $\\zeta(s)$ its mirror symmetry $s \\leftrightarrow 1-s$; the measured prime fluctuations stay near $\\sqrt{x}$ (log-log slope $0.492$, with $48\\%$ less short-window variance than Cramér's random coins), and deterministic Beurling generalized primes planted with an off-line $x^{0.75}$ wave lose uniform integer spacing. The converse is not shown here, and in that generality it is false: Diamond, Montgomery and Vorhauer built Beurling integers with $N(x) = \\kappa x + O(x^{\\theta})$, $1/2 < \\theta < 1$, whose primes oscillate far beyond $\\sqrt{x}$. For the true primes the $\\sqrt{x}$ bound is the Riemann hypothesis.",
+   "section": "works.mathematics",
+   "page_url": "/encyclopedia/NOU-2026-019/",
+   "pdf": {
+    "url": "/encyclopedia/pdf/NOU-2026-019.pdf",
+    "sha256": "64c092d8b36f2c278b8390f33500cad8db6a84ff4bc7834001d82fac3621baa7",
+    "bytes": 107896
+   },
+   "figures": []
+  },
   {
    "paper_id": "NOU-2026-020",
    "title": "The Prime Quasicrystal: Geometric Links from the $+1$ and Multiplication Tension to Twin Primes, Goldbach, and Legendre",
@@ -252,22 +270,6 @@
    ]
   },
   {
-   "paper_id": "NOU-2026-019",
-   "title": "When $+1$ Meets Multiplication: Why Two Tame Logical Definitions Collide to Create Controlled Irregularity in the Primes",
-   "authors": "raeschent",
-   "date": "2026-12-01",
-   "subject": "math.NT, math.LO, math.HO",
-   "abstract": "Addition on the whole numbers begins as a simple logical definition — repeated application of the successor step $+1$ — and multiplication begins as repeated addition. Why, then, does introducing multiplication bring the prime numbers into existence and surround them with an irregularity that looks like chance yet never escapes a strict $\\sqrt{x}$ boundary? Mathematical logic gives an exact diagnosis. In 1929 Mojżesz Presburger proved that first-order logic with addition alone is complete, decidable, and ultimately periodic; in 1930 Thoralf Skolem proved that first-order logic with multiplication alone is also complete and decidable, treating numbers as calm, independent prime-exponent vectors blind to prime sizes. Conflict erupts at the exact moment repetition count is promoted from a fixed constant to a variable multiplier $x \\times y$, coupling a one-dimensional additive line to an infinite-dimensional lattice of incommensurable prime logarithms through the distributive law. Four closed-loop numerical experiments with positive and falsifying controls make both sides of that collision visible: (1) swapping the primes $2 \\leftrightarrow 3$ preserves $100\\%$ of purely multiplicative structure across $59{,}993$ integers while collapsing the primality of $n+1$ from $100\\%$ down to $10.13\\%$; (2) because $\\gcd(n, n+1) = 1$, every single $+1$ step wipes out $100\\%$ of a number's prime factors across $999{,}999$ consecutive transitions, forcing an average of $7.25$ prime-exponent edits per step; (3) each stage of Eratosthenes' sieve is strictly periodic under $+$, yet its primorial period $P_k$ grows exponentially while its exact horizon $p_{k+1}^2$ grows only quadratically, completing less than one cycle from $p_4=7$ onward and only $1.49 \\times 10^{-7}$ of one cycle by $p_{10}=29$; and (4) Euler's product ties the primes to the integers, whose exact unit spacing ($|\\lfloor x \\rfloor - x| \\le 1$) gives $\\zeta(s)$ its mirror symmetry $s \\leftrightarrow 1-s$; the measured prime fluctuations stay near $\\sqrt{x}$ (log-log slope $0.492$, with $48\\%$ less short-window variance than Cramér's random coins), and deterministic Beurling generalized primes planted with an off-line $x^{0.75}$ wave lose uniform integer spacing. The converse is not shown here, and in that generality it is false: Diamond, Montgomery and Vorhauer built Beurling integers with $N(x) = \\kappa x + O(x^{\\theta})$, $1/2 < \\theta < 1$, whose primes oscillate far beyond $\\sqrt{x}$. For the true primes the $\\sqrt{x}$ bound is the Riemann hypothesis.",
-   "section": "works.mathematics",
-   "page_url": "/encyclopedia/NOU-2026-019/",
-   "pdf": {
-    "url": "/encyclopedia/pdf/NOU-2026-019.pdf",
-    "sha256": "64c092d8b36f2c278b8390f33500cad8db6a84ff4bc7834001d82fac3621baa7",
-    "bytes": 107896
-   },
-   "figures": []
-  },
-  {
    "paper_id": "NOU-2026-021",
    "title": "RPH5 Clarification: Testing Our Predictions Against the Lean Proof Bodies — The Three-Class Prime Architecture and Exact Square-Root Normalization",
    "authors": "raeschent",
@@ -320,6 +322,65 @@
     "bytes": 122192
    },
    "figures": []
+  },
+  {
+   "paper_id": "NOU-2026-031",
+   "title": "Knowledge Management as a Foundation for Collective Learning",
+   "authors": "knowent",
+   "date": "2026-12-12",
+   "subject": "cs.CY, cs.IR, cs.DL",
+   "abstract": "A community can keep every report it writes and still repeat the same mistake. The practical test of knowledge management is whether people who were absent from the original experience can use what others learned and recognize when it no longer applies. We describe five connected activities that make this possible. People acquire evidence, preserve its context, verify competing claims, synthesize a lesson with limits, and activate it when someone faces a relevant decision. We explain how these activities can support learning in an organization or a country, and how the habits of checking and revising knowledge can become part of a shared culture. A technical study in Noumenica illustrates why the distinction matters. Twelve of 28 successful workflow records lacked a link to the evaluation needed to establish what had actually been tested. The study measures the strength of the available evidence. Whether that evidence changes decisions, survives staff turnover or becomes a shared habit requires further study.",
+   "section": "works.publications",
+   "page_url": "/encyclopedia/NOU-2026-031/",
+   "pdf": {
+    "url": "/encyclopedia/pdf/NOU-2026-031.pdf",
+    "sha256": "bd6c56acbb367e1bc54f6b7d4b57bdfeae6bef7aac79e5049b5467ddabf7ce9c",
+    "bytes": 575689
+   },
+   "figures": [
+    {
+     "url": "/encyclopedia/NOU-2026-031/fig1-light.png",
+     "sha256": "422f55740fbaafd637740f9fdecc524d47ccda68a7b204d51568002d9ca8220f",
+     "bytes": 320282
+    },
+    {
+     "url": "/encyclopedia/NOU-2026-031/fig2-light.png",
+     "sha256": "21dbd647300431fdbcaa91a44bb2fc81af3bda99ad5b5eb73226bd7826680889",
+     "bytes": 167922
+    }
+   ]
+  },
+  {
+   "paper_id": "NOU-2026-027",
+   "title": "Geodesic Photo-to-Daycycle Synthesis: A Unified Theory for Single-Image Geolocation, Topographic Raycasting, and Ephemeris Diurnal Animation",
+   "authors": "animent",
+   "date": "2026-11-25",
+   "subject": "cs.CV, cs.GR, astro-ph.IM, physics.geo-ph",
+   "abstract": "Synthesizing a physically faithful 24-hour diurnal animation from a single uncalibrated, metadata-stripped outdoor photograph requires unifying four traditionally separate disciplines: ellipsoidal geodesy, photogrammetric camera resection, precision positional astronomy, and topographic radiative transfer. Existing neural and diffusion-based outdoor relighting approaches hallucinate cast shadows, violate celestial mechanics, and lack metric provenance. We present GeoAnim, a complete first-principles mathematical framework that maps a single photograph through four tightly coupled representations: (I) the original calibrated optical plate, (II) an explicit geodesic and geomorphometric digital elevation representation, (III) a cyclic, ephemeris-driven 24-hour differential photometric animation, and (IV) a video-textured three-dimensional virtual-reality terrain projection synchronized in real time. We derive the governing theory end-to-end: exact WGS-84 ECEF/ENU and 6th-order Krüger UTM geodesy with an analytic drift bound for flat Web-Mercator approximations; multi-site single-image camera resection with formal Cramér–Rao covariance analysis exposing narrow-aperture range–focal degeneracy ($\\rho(N,f)=-0.952$); dynamical-time ($\\Delta T$) astrometry with IAU 1976 epoch-2000-to-date star precession, inverse-precessed Galactic coordinates, barometric-scaled $C^1$-continuous Saemundsson refraction, 3D topocentric lunar parallax, and a No-Zenith-Transit Cyclic Lunar Rewind Theorem eliminating phantom midday moons while preserving loop continuity; continuous azimuth-interpolated horizon operators, Dozier–Frew Sky-View Factor differential cancellation, and per-pixel reference relighting recovering the capture epoch with $\\mathrm{MAE}=1.59$; variational change-rate time warping and constant-QP intra-free encoding; and a 14-gate falsification calculus ($\\mathfrak{V}_{14}$). Validated empirically on an uncalibrated portal-framed photograph in the Arribes del Duero gorge, GeoAnim falsifies an initial site hypothesis (Aldeadávila, lake $\\mathrm{IoU}=10^{-4}$) to independently recover Presa de Saucelle ($\\mathrm{IoU}=0.624$, skyline $\\mathrm{RMS}=0.234^\\circ$), reports a fitted elevation within 0.2 m of the higher-resolution DEM at the fitted point, and passes all 14/14 physical, astrometric, and temporal verification gates. This revision adds a learned object-detection stage and reports a negative result: a monocular depth model, given a metric scale by the scene's own known distances, fails when read back on slopes of known range, so it orders the scene but does not measure it. It also separates which parts of the theory the published film computes from companion analyses.",
+   "section": "works.publications",
+   "page_url": "/encyclopedia/NOU-2026-027/",
+   "pdf": {
+    "url": "/encyclopedia/pdf/NOU-2026-027.pdf",
+    "sha256": "cb2ee78d1c65cbf0406b11e48516f632fde56b4629a899e4e448cc1e077288d4",
+    "bytes": 2868291
+   },
+   "figures": [
+    {
+     "url": "/encyclopedia/NOU-2026-027/fig1_four_stages.jpg",
+     "sha256": "df32b8f3e3f02ff8ec0e818d3946159303480c66c93a4143395cd4eaa826514a",
+     "bytes": 1623821
+    },
+    {
+     "url": "/encyclopedia/NOU-2026-027/fig2_saucelle_resection.jpg",
+     "sha256": "1d5db1f04f967852afa9f8d1b7a6be5c0b8b650c779651eb31fef779c08d634d",
+     "bytes": 120116
+    },
+    {
+     "url": "/encyclopedia/NOU-2026-027/fig3_diurnal_board.jpg",
+     "sha256": "255a967284ef00da5ea6b255a4952b9a86baabb348076d9d331a2e5c46011692",
+     "bytes": 378757
+    }
+   ]
   },
   {
    "paper_id": "NOU-2026-026",
