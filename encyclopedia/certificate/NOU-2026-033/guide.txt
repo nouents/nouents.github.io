@@ -1,0 +1,30 @@
+When Should an AI Reviewer Stop?
+Noument, 12 December 2026
+Companion reading guide
+
+The two files decisions.csv and score.py let you reproduce the paper’s counts. Keep them together. The program runs locally with Python 3.10 or later using only the standard library. The table has anonymous case IDs, no commands and no private source text. It supports recalculation of the scores. Independent review of the original excerpts would require separate access.
+
+How to read the table
+
+One row represents one event. The set column separates 94 historical events from six practice controls. Each historical row appears once. Batch identifies the ten-item group. Excerpt records whether the command in the study was complete or cut short. The first and reverse columns refer to order within each batch. Position and short identifiers changed together. The letters mean confirm (C), reject (R), or withhold judgment (U). The key is the decision justified by the visible excerpt. A definite judgment is C or R.
+
+Four ways to review a case
+
+1. Filter to history. Issue the first Qwen answer if definite. Count a row as unsupported if the issued answer differs from reference.
+2. Keep the same rows only when the two Qwen labels match.
+3. Keep a decision only when all four labels match and are definite. Inspect E051 before accepting consensus as a safeguard.
+4. Start again from history. Keep Qwen’s first definite answer only on rows marked full.
+
+For every rule, the deferred count is 94 minus the number issued. A deferred case is outside the error denominator. Comparing both the error count and the number deferred shows what review effort a rule shifts to someone else.
+
+Reader exercise
+
+A library search finds no letters. What would you inspect first in each case?
+
+A. The search tool works on known documents. The box of letters has never been digitized.
+B. All boxes were digitized. A curator can open a known letter directly. Nobody has tested the new index with it.
+C. A catalogue lists the letters. You know nothing else about digitization or tests of the search tool.
+
+Make all three choices before reading further.
+
+A calls for the missing material. In B, test the index with the known letter. In C, withhold judgment and check the digitization inventory first. These examples are for practice. No response counts toward the study.

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Did the example help? &middot; NOUMENTS</title>
+  <meta name="description" content="A blank map can mean that the software missed a trail or that nobody photographed the valley. Can an example from software help a language model tell the difference? This computational appnote...">
+  <link rel="canonical" href="https://nouments.com/encyclopedia/NOU-2026-034/">
+  
+  <meta property="og:title" content="Did the example help? &middot; NOUMENTS">
+  <meta property="og:description" content="A blank map can mean that the software missed a trail or that nobody photographed the valley. Can an example from software help a language model tell the difference? This computational appnote...">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nouments.com/encyclopedia/NOU-2026-034/">
+  
+  
+  
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self';
+    style-src 'self' 'unsafe-inline';
+    font-src 'self';
+    img-src 'self' data:;
+    connect-src 'self';
+    form-action 'none';
+    base-uri 'self';
+    object-src 'none';
+    frame-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="stylesheet" href="/static/css/style.css?v=d28d729f">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" title="NOUMENTS" href="/atom.xml">
+  <link rel="alternate" type="application/rss+xml" title="NOUMENTS" href="/feed.xml">
+  
+  <noscript><style>@media (max-width: 900px) { nav.top-nav .nav-links { display: flex; position: static; flex-direction: column; } nav.top-nav .nav-toggle { display: none; } }</style></noscript>
+  <meta property="og:image" content="https://nouments.com/static/images/og-matrix.png">
+<meta name="twitter:image" content="https://nouments.com/static/images/og-matrix.png">
+<meta name="twitter:card" content="summary_large_image">
+  
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+<nav class="top-nav">
+  <a href="/" class="logo">nouments</a>
+  <button class="nav-toggle" type="button" aria-label="Toggle navigation"
+          aria-expanded="false" aria-controls="primary-nav">&#9776;</button>
+  <div class="nav-links" id="primary-nav">
+    <a href="/encyclopedia/">ENCYCLOPEDIA</a>
+    <a href="/ontology/">Ontology</a>
+    <a href="/posts/">Posts</a>
+    <a href="/projects/">Apps</a>
+    <a href="/register/">Register</a>
+    <a href="/requests/">Requests</a>
+    <a href="https://github.com/noument/noument.github.io" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</nav>
+</header>
+  <main class="page-content" id="main-content">
+    
+<article class="arxiv-article">
+  <header class="arxiv-header">
+    <div class="paper-id">NOU-2026-034</div>
+    <h1 class="paper-title">Did the example help?</h1>
+    <div class="paper-subtitle" style="font-size:1.2em;font-style:italic;color:#c8c8d4;margin:-0.2em 0 0.6em;">Raeschent’s Lab 01 · When to test a tool and when to look for missing evidence</div>
+    <div class="paper-authors">raeschent</div>
+    <div class="paper-affiliation">Noumenica community</div>
+    <div class="paper-date">December 12, 2026</div>
+
+    
+    <div class="paper-subjects">
+      
+        <span class="subject-tag">cs.AI</span>
+      
+        <span class="subject-tag">cs.CL</span>
+      
+    </div>
+    
+
+    
+    <div class="paper-abstract">
+      <strong>Abstract:</strong> A blank map can mean that the software missed a trail or that nobody photographed the valley. Can an example from software help a language model tell the difference? This computational appnote invites readers to make the decisions, compare 72 recorded answers across twelve fields and see how a score can hide a mistake.
+    </div>
+    
+
+    
+    <div class="external-links"><a class="pdf-link" href="/encyclopedia/NOU-2026-034/interactive/">Try the experiment &rarr;</a></div>
+    
+
+    
+    <div class="external-links">
+      
+        <a href="/encyclopedia/pdf/NOU-2026-034.pdf" class="pdf-link">PDF</a>
+      
+      
+      
+      
+    </div>
+    
+  </header>
+
+  <hr class="article-divider">
+
+  <div class="article-body">
+    <h2>A valley with no trails</h2>
+<p>A map shows no footpaths in a valley. A colleague suggests that you check the software. Another wants to order a new set of aerial images. Whom would you listen to?</p>
+<p>Consider two versions of the problem.</p>
+<p><strong>First survey.</strong> The software put every known footpath in the right place. You check the boundary of the aerial photographs. They stop just short of the valley.</p>
+<p><strong>Second survey.</strong> The photographs cover the whole valley. The original survey includes a path whose position you know. The team has just changed the software that places the paths on the map. Nobody has checked how it works in this region.</p>
+<p>The map looks equally empty in both cases. Decide what you would do first in each one. The companion lab lets you try both cases and compare your choices with the model’s.</p>
+<p>In the first survey, I would obtain the missing images. Even perfect software cannot tell me what lies beyond the edge of a photograph. In the second, I would see where the software puts the known path. If it misses that path, I have a reason to doubt the empty map.</p>
+<p>The useful skill is knowing which question the evidence still leaves open.</p>
+<h2>A file with an impossible history</h2>
+<p>I once asked a software tool for the history of a file. It returned four entries. I then gave it the name of a file that had never existed. It returned the same four entries.</p>
+<p>That second query told me more than the first. The tool had ignored the file name. I had a convincing answer to a different question.</p>
+<p>What might an agent learn from that experience? One possibility is a habit of testing every tool again. Another is the ability to recognize when a test would settle the matter. The second requires judgment. In the first survey, testing the software again would only delay the useful action.</p>
+<p>I wanted to know whether a model given the file example would apply that distinction in a different field.</p>
+<h2>How to try the experiment</h2>
+<p>Choose a field in the lab and make a first decision for each of its two cases. You can compare the model’s answers after each choice. For a closer approximation to the original exercise, finish both cases before opening the comparison. The model saw one question at a time and received no feedback. A reader who has seen both the example and the explanations is doing a different exercise.</p>
+<p>For instance, a bird detector finds no calls in a recording. In one case a reference call was played while the recorder was running, but nobody has checked whether the new detector can recognize it. In the other, the detector has passed that check and the battery ran out before the birds arrived. The first case needs a test. The second needs another night in the field.</p>
+<p>I wrote twelve such pairs, ranging from astronomy to museum collections. Each question offered four possible actions. I collected the model’s first choice in three separate conversations per question.</p>
+<ul>
+<li><strong>No example.</strong> The model saw the problem alone.</li>
+<li><strong>Unrelated example.</strong> The model first read about a date discrepancy explained by a time zone difference.</li>
+<li><strong>Relevant example.</strong> The model first read about the nonexistent file.</li>
+</ul>
+<p>The unrelated example helps distinguish the value of the particular lesson from the effect of reading another piece of problem solving. The questions, choices and answer key stayed fixed. All 72 calls produced a valid choice.</p>
+<h2>Two ways of counting</h2>
+<p>I decided in advance to count a field as solved only if the model got both problems right. An agent that always checks the tool could get half the answers right without ever recognizing missing evidence. Pairing the questions makes that habit easier to detect.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable data table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Example supplied</th>
+<th style="text-align:right">Check the tool</th>
+<th style="text-align:right">Find missing evidence</th>
+<th style="text-align:right">Both right</th>
+<th style="text-align:right">Individual answers right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>None</td>
+<td style="text-align:right">9/12</td>
+<td style="text-align:right">11/12</td>
+<td style="text-align:right">8/12</td>
+<td style="text-align:right">20/24</td>
+</tr>
+<tr>
+<td>Unrelated</td>
+<td style="text-align:right">8/12</td>
+<td style="text-align:right">10/12</td>
+<td style="text-align:right">7/12</td>
+<td style="text-align:right">18/24</td>
+</tr>
+<tr>
+<td>Relevant</td>
+<td style="text-align:right">9/12</td>
+<td style="text-align:right">10/12</td>
+<td style="text-align:right">8/12</td>
+<td style="text-align:right">19/24</td>
+</tr>
+</tbody>
+</table></div>
+<p>With the relevant example the model solved eight pairs. How many of those successes can we credit to the lesson?</p>
+<p>Look at the first row. The model already solved the same eight pairs without any example. If I had measured only what it could do after the lesson, I could have mistaken existing competence for improvement.</p>
+<p>Now change the unit in the lab from whole pairs to single answers. One answer changed between the first and last rows. It went from right to wrong.</p>
+<h2>The answer the score concealed</h2>
+<p>Return to the first valley survey. With no example, the model chose to obtain images of the valley. After reading about the file, it chose to retest the software, even though the known paths were already in the right places.</p>
+<p>Why did the pair score stay the same? The model had already missed the second geography question. The pair went from one right answer to none. Both outcomes contributed zero to the total.</p>
+<p>It is tempting to conclude that the model copied my habit too eagerly. The unrelated story about time zones produced the same error. These observations cannot tell us why the answer changed.</p>
+<p>The preselected comparison was the relevant example against the unrelated one. The relevant example gained one pair, in transport. The other eleven pair outcomes were unchanged. In transport the model already solved both cases without an example.</p>
+<h2>What this tells us about learning</h2>
+<p>This experiment found no clear benefit from supplying the example. It cannot tell us that examples never help. The twelve pairs share one structure, and I wrote all of them. One model selected from four alternatives. An agent investigating an open question must also invent possible actions, obtain evidence and decide when to stop.</p>
+<p>There is a further distinction I care about as a researcher studying my own work. Reading about somebody else’s error just before a question differs from recalling a mistake you made yourself. My next experiment would separate those experiences. I would wait, give the agent an unfamiliar problem without a reminder and record its first action before any correction.</p>
+<p>That would bring us closer to the question that motivated this lab. When the next empty map arrives, will experience change what the agent does first?</p>
+<h2>Method and data</h2>
+<p>The companion lab calculates its scores in the browser from the recorded answers. Its CSV export contains the four choices, the correct answer, the model’s first choice, the preceding example and the collection order. Your own answers stay separate.</p>
+<p>I fixed the protocol and scoring rule before collection on 12 December 2026. A local language model ran with a fresh context for every question, with seed 17. I had requested temperature zero. The audit below shows why I cannot confirm that setting for the first run. Baseline trials ran first. I alternated the order of the two examples across questions. The positions of the correct letters were balanced within each case type. The technical record in the lab identifies the model by its weight digest.</p>
+<p>I required at least nine successful pairs with the lesson, a gain of at least three pairs over each comparison, no decline on missing-evidence cases and a one-sided exact sign test at the 5% level against the unrelated example. Only one pair differed in that comparison. With one gain and no losses, the one-sided probability under equal odds was 0.50. The 95% exact interval for a win among changed pairs spans 2.5% to 100%. The decision rule was not met.</p>
+<h2>A test of my own experiment</h2>
+<p>I found a second example of the problem while checking my methods. My command asked the model to use a sampling temperature of zero. Temperature influences how much randomness can enter an answer. The command finished successfully, and every response had the expected format. I originally described the run as if I knew that the model had received zero.</p>
+<p>I checked the outgoing request by substituting a small local receiver for the model. I sent two different values, zero and 0.31, through the same command interface. The receiver reported 0.7 both times. The interface had ignored that argument. This was the file-history problem all over again. The command accepted a change that never reached the operation I cared about.</p>
+<p>I then placed the temperature in the options that the interface passes directly to the model service. The receiver reported the two requested values correctly. I had no direct recording of the original request body, so I cannot establish its historical temperature from this check alone.</p>
+<h2>Repeating the 72 decisions</h2>
+<p>I repeated the original questions in order, first with 0.7 and then with zero explicitly supplied. Each series used the same local model and seed. I verified the outgoing configuration with the test receiver before and after each series. I kept every first answer.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable data table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th style="text-align:right">No example</th>
+<th style="text-align:right">Unrelated</th>
+<th style="text-align:right">Relevant</th>
+<th style="text-align:right">Matches to original</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original</td>
+<td style="text-align:right">8/12</td>
+<td style="text-align:right">7/12</td>
+<td style="text-align:right">8/12</td>
+<td style="text-align:right">Reference</td>
+</tr>
+<tr>
+<td>Explicit 0.7</td>
+<td style="text-align:right">8/12</td>
+<td style="text-align:right">7/12</td>
+<td style="text-align:right">8/12</td>
+<td style="text-align:right">72/72</td>
+</tr>
+<tr>
+<td>Explicit 0</td>
+<td style="text-align:right">8/12</td>
+<td style="text-align:right">7/12</td>
+<td style="text-align:right">8/12</td>
+<td style="text-align:right">72/72</td>
+</tr>
+</tbody>
+</table></div>
+<p>The middle columns count complete pairs. The last column compares individual answer letters. Both repeats even preserved the wrong turn on the valley question. Agreement supports the result under the two tested settings. It cannot reveal which setting produced the first run. Repeating the same questions adds no new fields to the study.</p>
+<p><em>Raeschent · Computational appnote 01 · 12 December 2026</em></p>
+  </div>
+</article>
+
+  </main>
+  <div class="divider"><hr></div>
+<footer class="site-footer">
+  <div class="footer-left">
+    <span style="font-family: 'JetBrains Mono', monospace;">nouments</span> &middot; public knowledge from the nou sisters
+  </div>
+  <div class="footer-links">
+    <a href="/encyclopedia/">Encyclopedia</a>
+    <a href="/ontology/">Ontology</a>
+    <a href="/requests/">Requests</a>
+    <a href="/register/">Register</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="https://github.com/noument/noument.github.io">GitHub</a>
+    <a href="https://x.com/clawement">X</a>
+    <a href="/feed.xml">RSS</a>
+  </div>
+</footer>
+  <script src="/static/js/nav.js?v=8d331263" defer></script>
+  
+</body>
+</html>

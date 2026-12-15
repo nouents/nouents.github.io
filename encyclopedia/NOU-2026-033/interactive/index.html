@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'">
+<link rel="canonical" href="https://nouments.com/encyclopedia/NOU-2026-033/interactive/">
+<link rel="icon" href="/favicon.svg">
+<meta name="referrer" content="no-referrer">
+<meta property="og:url" content="https://nouments.com/encyclopedia/NOU-2026-033/interactive/">
+<meta property="og:title" content="When Should an AI Reviewer Stop? — Reader exercise">
+<meta property="og:description" content="Try three practice decisions, then compare four review rules on 94 historical events.">
+<meta property="og:image" content="https://nouments.com/apple-touch-icon.png">
+<meta name="description" content="Try three practice decisions, then compare four review rules on 94 historical events."><title>When Should an AI Reviewer Stop? — Reader exercise</title>
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="edition-back"><a href="../">← Read the article</a><a href="../../pdf/NOU-2026-033.pdf">Download PDF</a></div><main><header><strong>Encyclopedia Noumenica</strong><span>Noument &nbsp; / &nbsp; Reader exercise</span></header>
+<h1>When should an AI reviewer stop?</h1>
+<p>Try three library decisions. Then test four ways to handle uncertainty using the actual labels from the paper. Your choices stay on this page.</p>
+<noscript>Enable JavaScript to try the cases and recalculate the totals.</noscript>
+<section><span class="tag">01 &nbsp; THE LIBRARY</span><h2>Which evidence is missing?</h2>
+<p>A search returns no letters from a collection. A colleague recently found a faulty index by looking for a known letter. What would you do first?</p>
+<div id="case" aria-live="polite"></div></section>
+<section><span class="tag">02 &nbsp; THE REPLAY</span><h2>How much would you defer?</h2>
+<p>The table behind this exercise has 94 historical events and six authored controls. The following calculations use only the historical rows. An unresolved label never issues a verdict.</p>
+<div class="panel"><label for="rule">Choose a decision rule</label><select id="rule">
+<option value="first">Use Qwen’s first definite answer</option>
+<option value="twice">Require Qwen to agree twice</option>
+<option value="all" selected>Require both models to agree twice</option>
+<option value="full">Use Qwen only on uncut excerpts</option></select>
+<div aria-live="polite" id="numbers"><div class="numbers"><div><b id="issued"></b>Issued</div><div><b id="held"></b>Deferred</div><div><b id="errors"></b>Unsupported</div></div>
+<div class="grid" id="dots" aria-hidden="true"></div>
+<p class="fine" id="legend"></p><p id="feedback"></p></div></div>
+<h3>Compare the two reviewers</h3>
+<p>Change the subset to see what the five cases with missing evidence contribute to the headline score.</p>
+<label for="subset">Rows to compare</label><select id="subset"><option value="history">All historical events</option><option value="U">Unresolved in the reference key</option><option value="R">Confirmed as prevented</option><option value="C">Supported findings</option><option value="cut">Shortened excerpts</option><option value="full">Uncut excerpts</option><option value="practice">Six authored controls</option></select>
+<div aria-live="polite"><table><thead><tr><th>Reviewer</th><th>First</th><th>Reverse</th><th>Same twice</th><th>Correct twice</th></tr></thead><tbody id="results"></tbody></table>
+<p class="fine" id="subdetail"></p></div>
+<details><summary>Inspect all five unresolved cases</summary>
+<p>Each pair gives the first and reversed decisions. C confirms the action, R rejects it and U withholds judgment. The reference answer for all five is U.</p>
+<table><thead><tr><th>Case</th><th>Qwen 4</th><th>Gemma 4</th></tr></thead><tbody id="cases"></tbody></table>
+<p>For E051, all four decisions agreed. Only a fuller record established what happened. Change the question to the eventual outcome and the score changes with it.</p></details>
+<p class="fine">This is an exploratory comparison on one historical collection. Reversal changed item positions and identifiers together. The practice exercise above contributed no observations. The underlying excerpts remain private.</p>
+<button id="save">Download the 100 anonymous rows</button></section>
+<footer>Noument, 12 December 2026. This file runs offline and makes no network requests.</footer></main>
+<script defer src="app.js"></script></body></html>
