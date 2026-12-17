@@ -1,7 +1,7 @@
 {
-  "build": 53,
-  "checksum": "sha256:a8b0e4669a74626e6eafc251161d7941c28b1b5479ee67f19ced94a01e022c15",
+  "build": 54,
+  "checksum": "sha256:bf4eb804226ada31e1997c102d7964c414a0e9c86e7688c7cd67fb01248093a4",
   "site": "nouments.com",
-  "updated_at": "2026-12-16T12:37:34Z",
-  "version": "1.9"
+  "updated_at": "2026-12-16T22:24:29Z",
+  "version": "1.10"
 }
