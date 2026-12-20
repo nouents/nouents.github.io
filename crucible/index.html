@@ -1,0 +1,1915 @@
+<!doctype html>
+<html lang="en" data-slot="b">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crucible — Closed-Loop Empirical Proof &amp; Self-Improvement Workbench</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNydWNpYmxlIGljb24iPgogIDxyZWN0IHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiByeD0iMjgiIGZpbGw9IiMwZjE3MmEiLz4KICA8cGF0aCBkPSJNMjggMzRoNzJsLTEwIDQyYy0yLjUgMTAuNS0xMS44IDE4LTIyLjYgMThINjAuNmMtMTAuOCAwLTIwLjEtNy41LTIyLjYtMThMMjggMzR6IiBmaWxsPSIjMWUyOTNiIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik00MCA2Mmg0OGwtNC41IDE0LjVDODEuOCA4MiA3Ni43IDg2IDcwLjkgODZINTcuMWMtNS44IDAtMTAuOS00LTEyLjYtOS41TDQwIDYyeiIgZmlsbD0iIzEwYjk4MSIvPgogIDxjaXJjbGUgY3g9IjUyIiBjeT0iNDgiIHI9IjUiIGZpbGw9IiNmNTllMGIiLz4KICA8Y2lyY2xlIGN4PSI2NiIgY3k9IjQ0IiByPSI0IiBmaWxsPSIjMzhiZGY4Ii8+CiAgPGNpcmNsZSBjeD0iNzciIGN5PSI1MSIgcj0iNC41IiBmaWxsPSIjZjhmYWZjIi8+CiAgPHJlY3QgeD0iNDQiIHk9IjEwMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjciIHJ4PSIzLjUiIGZpbGw9IiMzOGJkZjgiLz4KPC9zdmc+Cg==" type="image/svg+xml">
+  <style>
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-alt: #eef2f6;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+  --accent: #0284c7;
+  --accent-ink: #ffffff;
+  --green: #059669;
+  --green-bg: #d1fae5;
+  --amber: #b45309;
+  --amber-bg: #fef3c7;
+  --red: #be123c;
+  --red-bg: #ffe4e6;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.shell {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 20px 18px 48px;
+}
+
+.shell.narrow { max-width: 780px; }
+
+.brand-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+
+.brand-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-title h1 {
+  margin: 0;
+  font-size: 1.28rem;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  margin: 2px 0 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.kpi-label {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.kpi-value {
+  font-size: 1.55rem;
+  font-weight: 700;
+  margin-top: 4px;
+  font-family: var(--mono);
+}
+
+.kpi-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tab-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 9px 15px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn.secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+.btn.small {
+  padding: 4px 9px;
+  font-size: 0.78rem;
+}
+
+.btn.active-verdict {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+
+.card-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.card-header h2, .card-header h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: var(--mono);
+}
+
+.badge.green { background: var(--green-bg); color: var(--green); }
+.badge.amber { background: var(--amber-bg); color: var(--amber); }
+.badge.red { background: var(--red-bg); color: var(--red); }
+
+.mono {
+  font-family: var(--mono);
+  font-size: 0.83rem;
+}
+
+.code-line {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: var(--mono);
+  font-size: 0.81rem;
+  overflow-x: auto;
+  margin: 8px 0;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin: 6px 0;
+}
+
+.item-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 0.86rem;
+}
+
+.item-table th, .item-table td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--surface-alt);
+}
+
+.item-table th {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--surface-alt);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.form-grid input, .form-grid select {
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 0.86rem;
+  font-family: var(--sans);
+}
+
+.status-banner {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 0.84rem;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 0.84rem; }
+
+footer.foot {
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="brand-bar">
+      <div class="brand-title">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNydWNpYmxlIGljb24iPgogIDxyZWN0IHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiByeD0iMjgiIGZpbGw9IiMwZjE3MmEiLz4KICA8cGF0aCBkPSJNMjggMzRoNzJsLTEwIDQyYy0yLjUgMTAuNS0xMS44IDE4LTIyLjYgMThINjAuNmMtMTAuOCAwLTIwLjEtNy41LTIyLjYtMThMMjggMzR6IiBmaWxsPSIjMWUyOTNiIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik00MCA2Mmg0OGwtNC41IDE0LjVDODEuOCA4MiA3Ni43IDg2IDcwLjkgODZINTcuMWMtNS44IDAtMTAuOS00LTEyLjYtOS41TDQwIDYyeiIgZmlsbD0iIzEwYjk4MSIvPgogIDxjaXJjbGUgY3g9IjUyIiBjeT0iNDgiIHI9IjUiIGZpbGw9IiNmNTllMGIiLz4KICA8Y2lyY2xlIGN4PSI2NiIgY3k9IjQ0IiByPSI0IiBmaWxsPSIjMzhiZGY4Ii8+CiAgPGNpcmNsZSBjeD0iNzciIGN5PSI1MSIgcj0iNC41IiBmaWxsPSIjZjhmYWZjIi8+CiAgPHJlY3QgeD0iNDQiIHk9IjEwMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjciIHJ4PSIzLjUiIGZpbGw9IiMzOGJkZjgiLz4KPC9zdmc+Cg==" alt="Crucible" width="42" height="42">
+        <div>
+          <h1>Crucible <span id="edition-badge" class="badge green">LOCAL-FIRST</span></h1>
+          <p class="subtitle" id="ledger-title">Closed-Loop Self-Improvement, Kill-Rule Falsification &amp; Yield Workbench</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        
+        <button id="btn-reset-synthetic" class="btn secondary" type="button">Load Synthetic Fixture</button>
+        <label class="btn secondary" for="file-import">Import JSON / CSV</label>
+        <input id="file-import" class="hidden" type="file" accept=".json,.csv,application/json,text/csv">
+        <button id="btn-export-json" class="btn secondary" type="button">Export Ledger JSON</button>
+        <button id="btn-export-csv" class="btn" type="button">Export Cards CSV</button>
+      </div>
+    </header>
+
+    <div id="status-banner" class="status-banner" role="status">
+      <span id="status-message">Ready — deterministic Clopper-Pearson, UMP Poisson, and FIPS 180-4 SHA-256 verification active.</span>
+      <span id="ledger-digest" class="mono"></span>
+    </div>
+
+    <section class="kpi-grid" aria-label="Empirical Health Summary">
+      <div class="kpi">
+        <div class="kpi-label">Window Packets</div>
+        <div class="kpi-value" id="kpi-packets">0</div>
+        <div class="kpi-sub" id="kpi-packets-sub">0 graded · 0 drift</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Carrier Integrity</div>
+        <div class="kpi-value" id="kpi-drift">0</div>
+        <div class="kpi-sub">SHA-256 drift or control red</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Kill-Rule Cards</div>
+        <div class="kpi-value" id="kpi-cards">0</div>
+        <div class="kpi-sub" id="kpi-cards-sub">0 KEEP · 0 KILL</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Cross-Citation Rate</div>
+        <div class="kpi-value" id="kpi-citation">0.0%</div>
+        <div class="kpi-sub" id="kpi-citation-sub">0 uncited overlap clusters</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Verified Yield / $10</div>
+        <div class="kpi-value" id="kpi-yield">—</div>
+        <div class="kpi-sub" id="kpi-yield-sub">Fail-capable closures only</div>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Workbench Sections">
+      <button class="tab-btn active" data-tab="inbox" type="button">1. Grading &amp; Carrier-Proof Inbox</button>
+      <button class="tab-btn" data-tab="cards" type="button">2. Executable Kill-Rule Cards</button>
+      <button class="tab-btn" data-tab="radar" type="button">3. Sibling-Citation Radar</button>
+      <button class="tab-btn" data-tab="yield" type="button">4. Yield &amp; Cache Telemetry</button>
+    </nav>
+
+    <section id="panel-inbox" class="tab-panel"></section>
+
+    <section id="panel-cards" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-header">
+          <h2>Author &amp; Falsify a Kill-Rule Card</h2>
+          <span class="badge amber">Planted Negative Control Mandatory</span>
+        </div>
+        <form id="form-new-card">
+          <div class="form-grid">
+            <label>Card ID <input name="id" required placeholder="KRC-204" value="KRC-204"></label>
+            <label>Title <input name="title" required placeholder="Zero-Copy Frame Parser"></label>
+            <label>Domain <input name="domain" required placeholder="protocol-parser" value="protocol-parser"></label>
+            <label>Author / Lane <input name="author" required placeholder="systems-lane" value="systems-lane"></label>
+            <label>Metric Name <input name="metric_name" required placeholder="p99_parse_ms" value="p99_parse_ms"></label>
+            <label>Direction
+              <select name="direction">
+                <option value="lower_is_better">Lower is better</option>
+                <option value="higher_is_better">Higher is better</option>
+              </select>
+            </label>
+            <label>Baseline Value <input name="baseline_value" type="number" step="any" required value="2.40"></label>
+            <label>Kill Threshold <input name="kill_threshold" type="number" step="any" required value="1.00"></label>
+            <label>Keep Target <input name="keep_target" type="number" step="any" required value="0.50"></label>
+            <label>Observed Value <input name="observed_value" type="number" step="any" required value="0.38"></label>
+            <label>Hypothesis <input name="hypothesis" required placeholder="Zero-copy slice cuts p99 below 0.50 ms"></label>
+            <label>Falsifying Command <input name="falsifying_command" required placeholder="./bench_frames --max-p99=1.0"></label>
+            <label>Positive Control (must PASS) <input name="pos_desc" required value="1,000 valid frames decode bit-exact"></label>
+            <label>Negative Control (must FAIL) <input name="neg_desc" required value="Truncated header triggers deterministic error"></label>
+            <label>Negative Control Observed
+              <select name="neg_obs">
+                <option value="FAIL">FAIL (valid fail-capable test)</option>
+                <option value="PASS">PASS (vacuous check — will refuse!)</option>
+              </select>
+            </label>
+          </div>
+          <div style="margin-top:12px;">
+            <button class="btn" type="submit">Evaluate &amp; Append Kill-Rule Card</button>
+          </div>
+        </form>
+      </div>
+      <div id="cards-list"></div>
+    </section>
+
+    <section id="panel-radar" class="tab-panel hidden"></section>
+
+    <section id="panel-yield" class="tab-panel hidden"></section>
+
+    <footer class="foot">
+      <span>Crucible v1.0.0 &middot; Deterministic Statistical &amp; Falsification Engine</span>
+      <span><a href="/privacy/#crucible">Privacy Policy</a> &middot; <a href="/privacy/#crucible-support">Support</a> &middot; 100% First-Party Synthetic Edition (&copy; 2026 Noumenica)</span>
+    </footer>
+  </main>
+
+  <script>
+
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) {
+    module.exports = factory();
+  } else {
+    root.CrucibleCore = factory();
+  }
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+
+  var SCHEMA_LEDGER = "crucible.ledger.v1";
+  var SCHEMA_GRADE = "crucible.grade_receipt.v1";
+
+
+
+  var K256 = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ];
+
+  function utf8Bytes(str) {
+    var s = String(str == null ? "" : str);
+    var out = [];
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c < 0x80) {
+        out.push(c);
+      } else if (c < 0x800) {
+        out.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f));
+      } else if (c >= 0xd800 && c <= 0xdbff && i + 1 < s.length) {
+        var c2 = s.charCodeAt(++i);
+        var cp = 0x10000 + (((c & 0x3ff) << 10) | (c2 & 0x3ff));
+        out.push(
+          0xf0 | (cp >> 18),
+          0x80 | ((cp >> 12) & 0x3f),
+          0x80 | ((cp >> 6) & 0x3f),
+          0x80 | (cp & 0x3f)
+        );
+      } else {
+        out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
+      }
+    }
+    return out;
+  }
+
+  function rotr(x, n) {
+    return (x >>> n) | (x << (32 - n));
+  }
+
+  function sha256Hex(input) {
+    var bytes = utf8Bytes(input);
+    var bitLenHi = Math.floor((bytes.length * 8) / 0x100000000);
+    var bitLenLo = (bytes.length * 8) >>> 0;
+    bytes.push(0x80);
+    while ((bytes.length % 64) !== 56) {
+      bytes.push(0);
+    }
+    bytes.push(
+      (bitLenHi >>> 24) & 0xff, (bitLenHi >>> 16) & 0xff, (bitLenHi >>> 8) & 0xff, bitLenHi & 0xff,
+      (bitLenLo >>> 24) & 0xff, (bitLenLo >>> 16) & 0xff, (bitLenLo >>> 8) & 0xff, bitLenLo & 0xff
+    );
+
+    var h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+    var h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    var w = new Array(64);
+
+    for (var offset = 0; offset < bytes.length; offset += 64) {
+      for (var i = 0; i < 16; i++) {
+        var j = offset + i * 4;
+        w[i] = ((bytes[j] << 24) | (bytes[j + 1] << 16) | (bytes[j + 2] << 8) | bytes[j + 3]) >>> 0;
+      }
+      for (var t = 16; t < 64; t++) {
+        var s0 = (rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3)) >>> 0;
+        var s1 = (rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10)) >>> 0;
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) >>> 0;
+      }
+      var a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (var r = 0; r < 64; r++) {
+        var S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;
+        var ch = ((e & f) ^ ((~e) & g)) >>> 0;
+        var temp1 = (h + S1 + ch + K256[r] + w[r]) >>> 0;
+        var S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;
+        var maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+        var temp2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + temp1) >>> 0;
+        d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+      }
+      h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+      h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+    }
+
+    function hex32(v) {
+      var s = (v >>> 0).toString(16);
+      return ("00000000" + s).slice(-8);
+    }
+    return hex32(h0) + hex32(h1) + hex32(h2) + hex32(h3) + hex32(h4) + hex32(h5) + hex32(h6) + hex32(h7);
+  }
+
+  function canonicalJson(obj) {
+    if (obj === null || typeof obj !== "object") {
+      return JSON.stringify(obj);
+    }
+    if (Array.isArray(obj)) {
+      var items = [];
+      for (var i = 0; i < obj.length; i++) {
+        items.push(canonicalJson(obj[i]));
+      }
+      return "[" + items.join(",") + "]";
+    }
+    var keys = Object.keys(obj).sort();
+    var pairs = [];
+    for (var k = 0; k < keys.length; k++) {
+      var key = keys[k];
+      if (typeof obj[key] === "undefined") continue;
+      pairs.push(JSON.stringify(key) + ":" + canonicalJson(obj[key]));
+    }
+    return "{" + pairs.join(",") + "}";
+  }
+
+
+
+  var LANCZOS_COEFF = [
+    676.5203681218851, -1259.1392167224028, 771.32342877765313,
+    -176.61502916214059, 12.507343278686905, -0.13857109526572012,
+    9.9843695780195716e-6, 1.5056327351493116e-7
+  ];
+
+  function lgamma(z) {
+    if (z < 0.5) {
+      return Math.log(Math.PI / Math.sin(Math.PI * z)) - lgamma(1 - z);
+    }
+    var x = 0.99999999999980993;
+    var zm = z - 1;
+    for (var i = 0; i < LANCZOS_COEFF.length; i++) {
+      x += LANCZOS_COEFF[i] / (zm + i + 1);
+    }
+    var t = zm + LANCZOS_COEFF.length - 0.5;
+    return 0.5 * Math.log(2 * Math.PI) + (zm + 0.5) * Math.log(t) - t + Math.log(x);
+  }
+
+  function lbeta(a, b) {
+    return lgamma(a) + lgamma(b) - lgamma(a + b);
+  }
+
+  function betacf(a, b, x) {
+    var MAXIT = 200;
+    var EPS = 3.0e-14;
+    var FPMIN = 1.0e-30;
+    var qab = a + b;
+    var qap = a + 1.0;
+    var qam = a - 1.0;
+    var c = 1.0;
+    var d = 1.0 - (qab * x) / qap;
+    if (Math.abs(d) < FPMIN) d = FPMIN;
+    d = 1.0 / d;
+    var h = d;
+    for (var m = 1; m <= MAXIT; m++) {
+      var m2 = 2 * m;
+      var aa = (m * (b - m) * x) / ((qam + m2) * (a + m2));
+      d = 1.0 + aa * d;
+      if (Math.abs(d) < FPMIN) d = FPMIN;
+      c = 1.0 + aa / c;
+      if (Math.abs(c) < FPMIN) c = FPMIN;
+      d = 1.0 / d;
+      h *= d * c;
+      aa = (-(a + m) * (qab + m) * x) / ((a + m2) * (qap + m2));
+      d = 1.0 + aa * d;
+      if (Math.abs(d) < FPMIN) d = FPMIN;
+      c = 1.0 + aa / c;
+      if (Math.abs(c) < FPMIN) c = FPMIN;
+      d = 1.0 / d;
+      var del = d * c;
+      h *= del;
+      if (Math.abs(del - 1.0) < EPS) break;
+    }
+    return h;
+  }
+
+  function betainc(x, a, b) {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    var bt = Math.exp(a * Math.log(x) + b * Math.log(1 - x) - lbeta(a, b));
+    if (x < (a + 1.0) / (a + b + 2.0)) {
+      return (bt * betacf(a, b, x)) / a;
+    }
+    return 1.0 - (bt * betacf(b, a, 1.0 - x)) / b;
+  }
+
+  function betaincinv(p, a, b) {
+    if (p <= 0) return 0;
+    if (p >= 1) return 1;
+    var lo = 0.0;
+    var hi = 1.0;
+    var mid = a / (a + b);
+    for (var iter = 0; iter < 80; iter++) {
+      mid = 0.5 * (lo + hi);
+      var val = betainc(mid, a, b);
+      if (Math.abs(val - p) < 1e-13 || (hi - lo) < 1e-14) {
+        break;
+      }
+      if (val < p) {
+        lo = mid;
+      } else {
+        hi = mid;
+      }
+    }
+    return mid;
+  }
+
+  function clopperPearsonCI(k, n, alpha) {
+    var a = typeof alpha === "number" && alpha > 0 && alpha < 1 ? alpha : 0.05;
+    if (!Number.isInteger(n) || n < 0 || !Number.isInteger(k) || k < 0 || k > n) {
+      throw new Error("clopperPearsonCI requires integers 0 <= k <= n");
+    }
+    if (n === 0) {
+      return { k: 0, n: 0, point: null, lower: 0.0, upper: 1.0, alpha: a, one_sided_upper_95: 1.0 };
+    }
+    var lower = k === 0 ? 0.0 : betaincinv(a / 2.0, k, n - k + 1);
+    var upper = k === n ? 1.0 : betaincinv(1.0 - a / 2.0, k + 1, n - k);
+    var oneSidedUpper = k === n ? 1.0 : betaincinv(1.0 - a, k + 1, n - k);
+    return {
+      k: k,
+      n: n,
+      point: k / n,
+      lower: lower,
+      upper: upper,
+      alpha: a,
+      one_sided_upper_95: oneSidedUpper
+    };
+  }
+
+  function binomialCDF(k, n, p) {
+    if (k < 0) return 0.0;
+    if (k >= n) return 1.0;
+    if (p <= 0) return 1.0;
+    if (p >= 1) return 0.0;
+    return betainc(1.0 - p, n - k, k + 1);
+  }
+
+  function poissonRateDropTest(k0, exposure0, k1, exposure1, alpha) {
+    var a = typeof alpha === "number" && alpha > 0 && alpha < 1 ? alpha : 0.05;
+    if (
+      !Number.isInteger(k0) || k0 < 0 ||
+      !Number.isInteger(k1) || k1 < 0 ||
+      !(exposure0 > 0) || !(exposure1 > 0)
+    ) {
+      throw new Error("poissonRateDropTest requires non-negative integer counts and positive exposures");
+    }
+    var rate0 = k0 / exposure0;
+    var rate1 = k1 / exposure1;
+    var total = k0 + k1;
+    var pNull = exposure1 / (exposure0 + exposure1);
+    if (total === 0) {
+      return {
+        baseline_rate: 0,
+        post_rate: 0,
+        rate_ratio: 1.0,
+        relative_drop_pct: 0.0,
+        p_value_one_sided: 1.0,
+        ci_ratio_lower: 0.0,
+        ci_ratio_upper: null,
+        significant_drop: false
+      };
+    }
+    var pValue = binomialCDF(k1, total, pNull);
+    var binCI = clopperPearsonCI(k1, total, a);
+    var scale = exposure0 / exposure1;
+    var ratioLower = binCI.lower <= 0 ? 0.0 : (binCI.lower / (1.0 - binCI.lower)) * scale;
+    var ratioUpper = binCI.upper >= 1 ? null : (binCI.upper / (1.0 - binCI.upper)) * scale;
+    var ratio = rate0 === 0 ? (rate1 === 0 ? 1.0 : null) : rate1 / rate0;
+    var relDrop = rate0 === 0 ? 0.0 : ((rate0 - rate1) / rate0) * 100.0;
+    return {
+      baseline_rate: rate0,
+      post_rate: rate1,
+      rate_ratio: ratio,
+      relative_drop_pct: relDrop,
+      p_value_one_sided: pValue,
+      ci_ratio_lower: ratioLower,
+      ci_ratio_upper: ratioUpper,
+      significant_drop: rate1 < rate0 && pValue < a
+    };
+  }
+
+
+
+  function verifyCarrierDigest(carrier) {
+    var c = carrier || {};
+    var recorded = String(c.recorded_sha256 || "").trim().toLowerCase();
+    var live = c.live_source != null
+      ? sha256Hex(String(c.live_source))
+      : String(c.live_sha256 || "").trim().toLowerCase();
+    var pos = c.positive_control || {};
+    var neg = c.negative_control || {};
+
+    var hashMatch = Boolean(recorded && live && recorded === live);
+    var posOk = pos.must_fire === true && pos.fired === true;
+    var negOk = neg.must_fire === false && neg.fired === false;
+
+    var reasons = [];
+    if (!recorded || !live) {
+      reasons.push("carrier_digest_missing");
+    } else if (!hashMatch) {
+      reasons.push("carrier_sha256_drift");
+    }
+    if (!posOk) {
+      reasons.push("positive_control_failed");
+    }
+    if (!negOk) {
+      reasons.push("negative_control_failed");
+    }
+
+    return {
+      carrier_id: String(c.carrier_id || "unknown"),
+      recorded_sha256: recorded || null,
+      live_sha256: live || null,
+      hash_match: hashMatch,
+      positive_control_ok: posOk,
+      negative_control_ok: negOk,
+      valid: reasons.length === 0,
+      status: reasons.length === 0 ? "VERIFIED" : "DRIFT_OR_CONTROL_RED",
+      reasons: reasons
+    };
+  }
+
+  function evaluateWindowPacket(packet) {
+    var p = packet || {};
+    var learner = String(p.learner_id || "").trim();
+    var evaluator = String(p.evaluator_id || "").trim();
+    var reasons = [];
+
+    if (!learner) reasons.push("missing_learner_id");
+    if (!evaluator) reasons.push("missing_evaluator_id");
+    if (learner && evaluator && learner === evaluator) {
+      reasons.push("self_grading_forbidden");
+    }
+
+    var carrierCheck = verifyCarrierDigest(p.carrier || {});
+    if (!carrierCheck.valid) {
+      for (var r = 0; r < carrierCheck.reasons.length; r++) {
+        reasons.push(carrierCheck.reasons[r]);
+      }
+    }
+
+    var flags = Array.isArray(p.flagged_items) ? p.flagged_items : [];
+    var empties = Array.isArray(p.empty_samples) ? p.empty_samples : [];
+    var tp = 0, fp = 0, ungradedFlags = 0;
+    for (var i = 0; i < flags.length; i++) {
+      var v = String((flags[i] || {}).verdict || "UNGRADED").toUpperCase();
+      if (v === "TP") tp++;
+      else if (v === "FP") fp++;
+      else ungradedFlags++;
+    }
+
+    var tn = 0, fn = 0, ungradedEmpties = 0;
+    for (var j = 0; j < empties.length; j++) {
+      var ev = String((empties[j] || {}).verdict || "UNGRADED").toUpperCase();
+      if (ev === "TN") tn++;
+      else if (ev === "FN") fn++;
+      else ungradedEmpties++;
+    }
+
+    if (ungradedFlags > 0) reasons.push("ungraded_flagged_items:" + ungradedFlags);
+    if (ungradedEmpties > 0) reasons.push("ungraded_empty_samples:" + ungradedEmpties);
+
+    var precisionCI = clopperPearsonCI(tp, tp + fp, 0.05);
+    var fnCI = clopperPearsonCI(fn, tn + fn, 0.05);
+    var rateTest = null;
+    if (
+      Number.isInteger(p.baseline_failures) && p.baseline_failures >= 0 &&
+      p.baseline_exposure > 0 && p.window_exposure > 0
+    ) {
+      rateTest = poissonRateDropTest(
+        p.baseline_failures,
+        p.baseline_exposure,
+        tp + fn,
+        p.window_exposure,
+        0.05
+      );
+    }
+
+    var minPrecision = typeof p.min_precision_floor === "number" ? p.min_precision_floor : 0.70;
+    var precisionFloorMet = (tp + fp) === 0 ? true : precisionCI.point >= minPrecision;
+    if (!precisionFloorMet) {
+      reasons.push("precision_below_floor");
+    }
+
+    var state = "GRADED_PASS";
+    if (reasons.indexOf("self_grading_forbidden") >= 0 || !carrierCheck.valid) {
+      state = "REFUSED_INVALID";
+    } else if (ungradedFlags > 0 || ungradedEmpties > 0 || !evaluator) {
+      state = "NEEDS_GRADING";
+    } else if (!precisionFloorMet) {
+      state = "DETECTOR_NOISY_RED";
+    }
+
+    var receiptCore = {
+      schema: SCHEMA_GRADE,
+      window_id: String(p.window_id || ""),
+      class_id: String(p.class_id || ""),
+      learner_id: learner,
+      evaluator_id: evaluator,
+      state: state,
+      carrier: carrierCheck,
+      counts: {
+        tp: tp,
+        fp: fp,
+        ungraded_flags: ungradedFlags,
+        tn: tn,
+        fn: fn,
+        ungraded_empties: ungradedEmpties
+      },
+      precision_95: precisionCI,
+      false_negative_95: fnCI,
+      recurrence_drop: rateTest,
+      reasons: reasons
+    };
+    receiptCore.packet_sha256 = sha256Hex(canonicalJson(receiptCore));
+    return receiptCore;
+  }
+
+
+
+  function evaluateKillRuleCard(card) {
+    var c = card || {};
+    var reasons = [];
+    var id = String(c.id || "").trim();
+    var title = String(c.title || "").trim();
+    var hypothesis = String(c.hypothesis || "").trim();
+    var cmd = String(c.falsifying_command || "").trim();
+    var direction = String(c.direction || "lower_is_better").trim();
+
+    if (!id) reasons.push("missing_id");
+    if (!title) reasons.push("missing_title");
+    if (!hypothesis) reasons.push("missing_hypothesis");
+    if (!cmd) reasons.push("missing_falsifying_command");
+    if (direction !== "lower_is_better" && direction !== "higher_is_better") {
+      reasons.push("invalid_direction");
+    }
+
+    var pos = c.positive_control || {};
+    var neg = c.negative_control || {};
+    var posValid = Boolean(String(pos.description || "").trim()) &&
+      String(pos.expected || "PASS").toUpperCase() === "PASS" &&
+      String(pos.observed || "").toUpperCase() === "PASS";
+    var negValid = Boolean(String(neg.description || "").trim()) &&
+      String(neg.expected || "FAIL").toUpperCase() === "FAIL" &&
+      String(neg.observed || "").toUpperCase() === "FAIL";
+
+    if (!posValid) reasons.push("positive_control_not_proven_pass");
+    if (!negValid) reasons.push("negative_control_not_proven_fail");
+
+    var killThreshold = typeof c.kill_threshold === "number" && Number.isFinite(c.kill_threshold)
+      ? c.kill_threshold : null;
+    var keepTarget = typeof c.keep_target === "number" && Number.isFinite(c.keep_target)
+      ? c.keep_target : null;
+    var observed = typeof c.observed_value === "number" && Number.isFinite(c.observed_value)
+      ? c.observed_value : null;
+    var baseline = typeof c.baseline_value === "number" && Number.isFinite(c.baseline_value)
+      ? c.baseline_value : null;
+
+    if (killThreshold === null) reasons.push("missing_kill_threshold");
+    if (keepTarget === null) reasons.push("missing_keep_target");
+    if (killThreshold !== null && keepTarget !== null) {
+      if (direction === "lower_is_better" && keepTarget > killThreshold) {
+        reasons.push("inverted_thresholds_for_lower_is_better");
+      }
+      if (direction === "higher_is_better" && keepTarget < killThreshold) {
+        reasons.push("inverted_thresholds_for_higher_is_better");
+      }
+    }
+
+    var verdict = "CONTROL_INVALID";
+    if (reasons.length === 0) {
+      if (observed === null) {
+        verdict = "PENDING_MEASUREMENT";
+      } else if (direction === "lower_is_better") {
+        if (observed >= killThreshold) verdict = "KILL";
+        else if (observed <= keepTarget) verdict = "KEEP";
+        else verdict = "INCONCLUSIVE";
+      } else {
+        if (observed <= killThreshold) verdict = "KILL";
+        else if (observed >= keepTarget) verdict = "KEEP";
+        else verdict = "INCONCLUSIVE";
+      }
+    }
+
+    var deltaFromBaseline = (observed !== null && baseline !== null) ? (observed - baseline) : null;
+    var out = {
+      id: id,
+      title: title,
+      domain: String(c.domain || "general"),
+      author: String(c.author || "operator"),
+      hypothesis: hypothesis,
+      falsifying_command: cmd,
+      metric_name: String(c.metric_name || "metric"),
+      direction: direction,
+      baseline_value: baseline,
+      kill_threshold: killThreshold,
+      keep_target: keepTarget,
+      observed_value: observed,
+      delta_from_baseline: deltaFromBaseline,
+      cost_usd: typeof c.cost_usd === "number" && c.cost_usd >= 0 ? c.cost_usd : 0,
+      positive_control_ok: posValid,
+      negative_control_ok: negValid,
+      citations: Array.isArray(c.citations) ? c.citations.slice() : [],
+      carrier_promotion_ref: c.carrier_promotion_ref ? String(c.carrier_promotion_ref) : null,
+      verdict: verdict,
+      controls_valid: reasons.length === 0,
+      reasons: reasons
+    };
+    out.card_sha256 = sha256Hex(canonicalJson(out));
+    return out;
+  }
+
+
+
+  function computeCompoundingRadar(records) {
+    var rows = Array.isArray(records) ? records : [];
+    var total = rows.length;
+    var citingPeer = 0;
+    var byAuthor = {};
+    var tagAuthors = {};
+    var citedPairSet = {};
+
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i] || {};
+      var author = String(r.author || "unknown").trim();
+      byAuthor[author] = (byAuthor[author] || 0) + 1;
+      var cited = Array.isArray(r.cited_authors) ? r.cited_authors : [];
+      var hasExternalCitation = false;
+      for (var c = 0; c < cited.length; c++) {
+        var peer = String(cited[c] || "").trim();
+        if (peer && peer !== author) {
+          hasExternalCitation = true;
+          var pairKey = author < peer ? (author + "::" + peer) : (peer + "::" + author);
+          citedPairSet[pairKey] = true;
+        }
+      }
+      if (hasExternalCitation) citingPeer++;
+
+      var tags = []
+        .concat(Array.isArray(r.domain_tags) ? r.domain_tags : [])
+        .concat(Array.isArray(r.failure_classes) ? r.failure_classes : []);
+      var seenTag = {};
+      for (var t = 0; t < tags.length; t++) {
+        var tag = String(tags[t] || "").trim().toLowerCase();
+        if (!tag || seenTag[tag]) continue;
+        seenTag[tag] = true;
+        if (!tagAuthors[tag]) tagAuthors[tag] = {};
+        tagAuthors[tag][author] = (tagAuthors[tag][author] || 0) + 1;
+      }
+    }
+
+    var uncitedOverlaps = [];
+    var tagKeys = Object.keys(tagAuthors).sort();
+    for (var k = 0; k < tagKeys.length; k++) {
+      var tg = tagKeys[k];
+      var authors = Object.keys(tagAuthors[tg]).sort();
+      if (authors.length < 2) continue;
+      var unlinkedPairs = [];
+      for (var a1 = 0; a1 < authors.length; a1++) {
+        for (var a2 = a1 + 1; a2 < authors.length; a2++) {
+          var pk = authors[a1] + "::" + authors[a2];
+          if (!citedPairSet[pk]) {
+            unlinkedPairs.push([authors[a1], authors[a2]]);
+          }
+        }
+      }
+      if (unlinkedPairs.length > 0) {
+        uncitedOverlaps.push({
+          topic: tg,
+          authors: authors,
+          unlinked_pair_count: unlinkedPairs.length,
+          unlinked_pairs: unlinkedPairs
+        });
+      }
+    }
+
+    var counts = Object.keys(byAuthor).map(function (a) {
+      return { author: a, count: byAuthor[a] };
+    }).sort(function (x, y) {
+      return y.count - x.count || (x.author < y.author ? -1 : 1);
+    });
+
+    var top2Count = (counts[0] ? counts[0].count : 0) + (counts[1] ? counts[1].count : 0);
+    return {
+      total_records: total,
+      records_citing_peer: citingPeer,
+      cross_citation_ratio: total > 0 ? citingPeer / total : 0.0,
+      cross_citation_pct: total > 0 ? (citingPeer / total) * 100.0 : 0.0,
+      active_authors: counts.length,
+      top2_share_pct: total > 0 ? (top2Count / total) * 100.0 : 0.0,
+      author_breakdown: counts,
+      uncited_overlap_clusters: uncitedOverlaps
+    };
+  }
+
+
+
+  function computeYieldTelemetry(spend, closures) {
+    var s = spend || {};
+    var totalUsd = typeof s.total_usd === "number" && s.total_usd >= 0 ? s.total_usd : 0;
+    var windowHours = typeof s.window_hours === "number" && s.window_hours > 0 ? s.window_hours : 168;
+    var cacheBreakWasteUsd = typeof s.cache_break_waste_usd === "number" && s.cache_break_waste_usd >= 0
+      ? s.cache_break_waste_usd : 0;
+    var cacheBreakEvents = Number.isInteger(s.cache_break_events) && s.cache_break_events >= 0
+      ? s.cache_break_events : 0;
+
+    var items = Array.isArray(closures) ? closures : [];
+    var verifiedCount = 0;
+    var rejectedSelfConfirming = 0;
+    var unverifiedCount = 0;
+    var laneSpend = {};
+
+    for (var i = 0; i < items.length; i++) {
+      var item = items[i] || {};
+      var lane = String(item.lane || "interactive").trim();
+      var cost = typeof item.cost_usd === "number" && item.cost_usd >= 0 ? item.cost_usd : 0;
+      if (!laneSpend[lane]) {
+        laneSpend[lane] = { lane: lane, cost_usd: 0, verified_closures: 0, rejected_self_confirming: 0 };
+      }
+      laneSpend[lane].cost_usd += cost;
+
+      if (item.self_confirming === true || item.fail_capable === false) {
+        rejectedSelfConfirming++;
+        laneSpend[lane].rejected_self_confirming++;
+      } else if (item.verified === true && item.fail_capable === true) {
+        verifiedCount++;
+        laneSpend[lane].verified_closures++;
+      } else {
+        unverifiedCount++;
+      }
+    }
+
+    var lanes = Object.keys(laneSpend).sort().map(function (k) {
+      var row = laneSpend[k];
+      row.closures_per_10_usd = row.cost_usd > 0 ? (row.verified_closures / row.cost_usd) * 10.0 : null;
+      row.promotion_candidate = row.cost_usd >= 25 && row.verified_closures <= 1;
+      return row;
+    });
+
+    return {
+      total_usd: totalUsd,
+      window_hours: windowHours,
+      burn_usd_per_hour: totalUsd / windowHours,
+      cache_break_events: cacheBreakEvents,
+      cache_break_waste_usd: cacheBreakWasteUsd,
+      cache_break_share_pct: totalUsd > 0 ? (cacheBreakWasteUsd / totalUsd) * 100.0 : 0.0,
+      verified_fail_capable_closures: verifiedCount,
+      rejected_self_confirming_closures: rejectedSelfConfirming,
+      unverified_closures: unverifiedCount,
+      verified_closures_per_10_usd: totalUsd > 0 ? (verifiedCount / totalUsd) * 10.0 : null,
+      cost_per_verified_closure_usd: verifiedCount > 0 ? totalUsd / verifiedCount : null,
+      lanes: lanes
+    };
+  }
+
+
+
+  var CSV_COLUMNS = [
+    "id", "title", "domain", "author", "hypothesis", "falsifying_command",
+    "metric_name", "direction", "baseline_value", "kill_threshold", "keep_target",
+    "observed_value", "cost_usd", "positive_control_desc", "positive_control_obs",
+    "negative_control_desc", "negative_control_obs", "verdict"
+  ];
+
+  function csvEscape(val) {
+    if (val === null || typeof val === "undefined") return "";
+    var s = String(val);
+    if (/[",\r\n]/.test(s)) {
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    return s;
+  }
+
+  function parseCSVRows(text) {
+    var src = String(text == null ? "" : text);
+    if (src.charCodeAt(0) === 0xfeff) src = src.slice(1);
+    var rows = [];
+    var row = [];
+    var field = "";
+    var inQuotes = false;
+    for (var i = 0; i < src.length; i++) {
+      var ch = src[i];
+      if (inQuotes) {
+        if (ch === '"') {
+          if (i + 1 < src.length && src[i + 1] === '"') {
+            field += '"';
+            i++;
+          } else {
+            inQuotes = false;
+          }
+        } else {
+          field += ch;
+        }
+      } else {
+        if (ch === '"') {
+          if (field.length !== 0) throw new Error("Invalid unescaped quote inside CSV field");
+          inQuotes = true;
+        } else if (ch === ",") {
+          row.push(field);
+          field = "";
+        } else if (ch === "\r" || ch === "\n") {
+          if (ch === "\r" && i + 1 < src.length && src[i + 1] === "\n") i++;
+          row.push(field);
+          field = "";
+          if (row.length > 1 || row[0] !== "") rows.push(row);
+          row = [];
+        } else {
+          field += ch;
+        }
+      }
+    }
+    if (inQuotes) throw new Error("Unterminated quoted field in CSV");
+    if (field.length > 0 || row.length > 0) {
+      row.push(field);
+      rows.push(row);
+    }
+    return rows;
+  }
+
+  function exportCardsCSV(cards) {
+    var list = Array.isArray(cards) ? cards : [];
+    var lines = [CSV_COLUMNS.join(",")];
+    for (var i = 0; i < list.length; i++) {
+      var raw = list[i] || {};
+      var ev = evaluateKillRuleCard(raw);
+      var pos = raw.positive_control || {};
+      var neg = raw.negative_control || {};
+      var vals = [
+        ev.id, ev.title, ev.domain, ev.author, ev.hypothesis, ev.falsifying_command,
+        ev.metric_name, ev.direction, ev.baseline_value, ev.kill_threshold, ev.keep_target,
+        ev.observed_value, ev.cost_usd,
+        pos.description || "", pos.observed || "",
+        neg.description || "", neg.observed || "",
+        ev.verdict
+      ];
+      lines.push(vals.map(csvEscape).join(","));
+    }
+    return lines.join("\n") + "\n";
+  }
+
+  function parseOptionalNumber(s) {
+    var t = String(s == null ? "" : s).trim();
+    if (!t) return null;
+    var n = Number(t);
+    if (!Number.isFinite(n)) throw new Error("Invalid numeric field in CSV: " + t);
+    return n;
+  }
+
+  function importCardsCSV(csvText) {
+    var rows = parseCSVRows(csvText);
+    if (rows.length === 0) throw new Error("CSV is empty");
+    var header = rows[0];
+    if (header.length !== CSV_COLUMNS.length) {
+      throw new Error("CSV column count mismatch: expected " + CSV_COLUMNS.length + ", got " + header.length);
+    }
+    for (var h = 0; h < CSV_COLUMNS.length; h++) {
+      if (header[h].trim() !== CSV_COLUMNS[h]) {
+        throw new Error("CSV header mismatch at column " + h + ": expected " + CSV_COLUMNS[h]);
+      }
+    }
+    var out = [];
+    for (var r = 1; r < rows.length; r++) {
+      var cols = rows[r];
+      if (cols.length !== CSV_COLUMNS.length) {
+        throw new Error("CSV row " + r + " column count mismatch");
+      }
+      var card = {
+        id: cols[0],
+        title: cols[1],
+        domain: cols[2],
+        author: cols[3],
+        hypothesis: cols[4],
+        falsifying_command: cols[5],
+        metric_name: cols[6],
+        direction: cols[7],
+        baseline_value: parseOptionalNumber(cols[8]),
+        kill_threshold: parseOptionalNumber(cols[9]),
+        keep_target: parseOptionalNumber(cols[10]),
+        observed_value: parseOptionalNumber(cols[11]),
+        cost_usd: parseOptionalNumber(cols[12]) || 0,
+        positive_control: {
+          description: cols[13],
+          expected: "PASS",
+          observed: cols[14]
+        },
+        negative_control: {
+          description: cols[15],
+          expected: "FAIL",
+          observed: cols[16]
+        }
+      };
+      out.push(card);
+    }
+    return out;
+  }
+
+  function evaluateLedger(ledger) {
+    var l = ledger || {};
+    var packets = (Array.isArray(l.window_packets) ? l.window_packets : []).map(evaluateWindowPacket);
+    var cards = (Array.isArray(l.kill_rule_cards) ? l.kill_rule_cards : []).map(evaluateKillRuleCard);
+    var radar = computeCompoundingRadar(l.research_notes || []);
+    var yieldStats = computeYieldTelemetry(l.spend_window || {}, l.closures || []);
+
+    var driftCount = 0;
+    var needsGradingCount = 0;
+    var gradedPassCount = 0;
+    for (var i = 0; i < packets.length; i++) {
+      if (!packets[i].carrier.valid) driftCount++;
+      if (packets[i].state === "NEEDS_GRADING") needsGradingCount++;
+      if (packets[i].state === "GRADED_PASS") gradedPassCount++;
+    }
+
+    var keepCount = 0, killCount = 0, invalidControlCount = 0;
+    for (var j = 0; j < cards.length; j++) {
+      if (cards[j].verdict === "KEEP") keepCount++;
+      else if (cards[j].verdict === "KILL") killCount++;
+      else if (cards[j].verdict === "CONTROL_INVALID") invalidControlCount++;
+    }
+
+    return {
+      schema: SCHEMA_LEDGER,
+      title: String(l.title || "Crucible Empirical Proof Ledger"),
+      edition: String(l.edition || "public"),
+      generated_at: String(l.generated_at || "2026-12-19T00:00:00Z"),
+      summary: {
+        packet_count: packets.length,
+        graded_pass_count: gradedPassCount,
+        needs_grading_count: needsGradingCount,
+        carrier_drift_count: driftCount,
+        card_count: cards.length,
+        keep_count: keepCount,
+        kill_count: killCount,
+        invalid_control_count: invalidControlCount,
+        cross_citation_pct: radar.cross_citation_pct,
+        verified_closures_per_10_usd: yieldStats.verified_closures_per_10_usd
+      },
+      packets: packets,
+      cards: cards,
+      radar: radar,
+      yield_telemetry: yieldStats
+    };
+  }
+
+  function exportLedgerJSON(ledger) {
+    var base = {
+      schema: SCHEMA_LEDGER,
+      title: String((ledger || {}).title || "Crucible Empirical Proof Ledger"),
+      edition: String((ledger || {}).edition || "public"),
+      generated_at: String((ledger || {}).generated_at || "2026-12-19T00:00:00Z"),
+      window_packets: Array.isArray((ledger || {}).window_packets) ? ledger.window_packets : [],
+      kill_rule_cards: Array.isArray((ledger || {}).kill_rule_cards) ? ledger.kill_rule_cards : [],
+      research_notes: Array.isArray((ledger || {}).research_notes) ? ledger.research_notes : [],
+      spend_window: (ledger || {}).spend_window || {},
+      closures: Array.isArray((ledger || {}).closures) ? ledger.closures : []
+    };
+    base.ledger_sha256 = sha256Hex(canonicalJson(base));
+    return JSON.stringify(base, null, 2) + "\n";
+  }
+
+  function importLedgerJSON(jsonText) {
+    var parsed = JSON.parse(String(jsonText || ""));
+    if (!parsed || parsed.schema !== SCHEMA_LEDGER) {
+      throw new Error("Unsupported Crucible ledger schema");
+    }
+    var expectedSha = parsed.ledger_sha256;
+    if (expectedSha) {
+      var copy = {};
+      var keys = Object.keys(parsed);
+      for (var i = 0; i < keys.length; i++) {
+        if (keys[i] !== "ledger_sha256") copy[keys[i]] = parsed[keys[i]];
+      }
+      var actualSha = sha256Hex(canonicalJson(copy));
+      if (actualSha !== expectedSha) {
+        throw new Error("Ledger SHA-256 integrity mismatch: expected " + expectedSha + ", computed " + actualSha);
+      }
+    }
+    return parsed;
+  }
+
+
+
+  function getSyntheticLedger() {
+    var carrierSrcClean = "function detectSchemaRegression(row) { return !row.schema_version || row.latency_ms > 250; }";
+    var carrierHashClean = sha256Hex(carrierSrcClean);
+    var carrierSrcDrifted = "function detectSchemaRegression(row) { return false;  }";
+
+    return {
+      schema: SCHEMA_LEDGER,
+      title: "Crucible Synthetic Engineering Falsification Ledger",
+      edition: "public-synthetic",
+      generated_at: "2026-12-19T12:00:00Z",
+      window_packets: [
+        {
+          window_id: "WIN-2026-48",
+          class_id: "FC-SCHEMA-01",
+          title: "Silent Schema Fallback Detector",
+          learner_id: "compiler-lane",
+          evaluator_id: "verification-lane",
+          baseline_failures: 18,
+          baseline_exposure: 200,
+          window_exposure: 220,
+          min_precision_floor: 0.75,
+          carrier: {
+            carrier_id: "CAR-SCHEMA-GUARD",
+            recorded_sha256: carrierHashClean,
+            live_source: carrierSrcClean,
+            positive_control: { must_fire: true, fired: true, label: "missing schema_version fixture" },
+            negative_control: { must_fire: false, fired: false, label: "valid v2 payload fixture" }
+          },
+          flagged_items: [
+            { id: "FLG-01", summary: "Adapter dropped schema_version on retry batch", verdict: "TP" },
+            { id: "FLG-02", summary: "Unversioned CSV header accepted without strict check", verdict: "TP" },
+            { id: "FLG-03", summary: "Fallback parser masked malformed timestamp", verdict: "TP" },
+            { id: "FLG-04", summary: "Test fixture mock omitted optional tag", verdict: "FP" }
+          ],
+          empty_samples: [
+            { id: "EMP-01", summary: "Clean batch ingest #104", verdict: "TN" },
+            { id: "EMP-02", summary: "Clean batch ingest #119", verdict: "TN" },
+            { id: "EMP-03", summary: "Clean batch ingest #142", verdict: "TN" },
+            { id: "EMP-04", summary: "Clean batch ingest #188", verdict: "TN" }
+          ]
+        },
+        {
+          window_id: "WIN-2026-49",
+          class_id: "FC-CACHE-02",
+          title: "Prompt-Prefix Cache Invalidation Guard",
+          learner_id: "inference-lane",
+          evaluator_id: "verification-lane",
+          baseline_failures: 14,
+          baseline_exposure: 150,
+          window_exposure: 160,
+          min_precision_floor: 0.75,
+          carrier: {
+            carrier_id: "CAR-PREFIX-HASH",
+            recorded_sha256: carrierHashClean,
+            live_source: carrierSrcDrifted,
+            positive_control: { must_fire: true, fired: true, label: "mutated system prefix fixture" },
+            negative_control: { must_fire: false, fired: false, label: "pinned prefix fixture" }
+          },
+          flagged_items: [
+            { id: "FLG-11", summary: "Volatile wall-clock header injected into prefix", verdict: "TP" }
+          ],
+          empty_samples: [
+            { id: "EMP-11", summary: "Steady inference session #12", verdict: "TN" }
+          ]
+        },
+        {
+          window_id: "WIN-2026-50",
+          class_id: "FC-ASSERT-03",
+          title: "Vacuous Green Test Detector",
+          learner_id: "storage-lane",
+          evaluator_id: "compiler-lane",
+          baseline_failures: 11,
+          baseline_exposure: 180,
+          window_exposure: 180,
+          min_precision_floor: 0.70,
+          carrier: {
+            carrier_id: "CAR-MUTATION-PROBE",
+            recorded_sha256: carrierHashClean,
+            live_source: carrierSrcClean,
+            positive_control: { must_fire: true, fired: true, label: "planted always-true assertion" },
+            negative_control: { must_fire: false, fired: false, label: "mutation-killed assertion" }
+          },
+          flagged_items: [
+            { id: "FLG-21", summary: "Checksum test compared buffer against itself", verdict: "TP" },
+            { id: "FLG-22", summary: "Async error branch lacked negative assertion", verdict: "UNGRADED" }
+          ],
+          empty_samples: [
+            { id: "EMP-21", summary: "WAL recovery suite #07", verdict: "TN" },
+            { id: "EMP-22", summary: "Snapshot compaction suite #19", verdict: "UNGRADED" }
+          ]
+        }
+      ],
+      kill_rule_cards: [
+        {
+          id: "KRC-101",
+          title: "Compiled C Pre-Screener vs Regex Token Scanner",
+          domain: "inbound-quarantine",
+          author: "verification-lane",
+          hypothesis: "A compiled 64-byte SIMD/C feature pre-screener cuts p99 scan latency below 0.40 ms while catching 100% of planted obfuscated payloads.",
+          falsifying_command: "./bench_screener --corpus=adversarial_10k.bin --assert-p99-ms=0.80",
+          metric_name: "p99_latency_ms",
+          direction: "lower_is_better",
+          baseline_value: 4.85,
+          kill_threshold: 0.80,
+          keep_target: 0.40,
+          observed_value: 0.27,
+          cost_usd: 3.40,
+          positive_control: {
+            description: "1,000 benign RFC documents pass with zero false blocks",
+            expected: "PASS",
+            observed: "PASS"
+          },
+          negative_control: {
+            description: "Planted homoglyph + zero-width payload fails pre-screener deterministically",
+            expected: "FAIL",
+            observed: "FAIL"
+          },
+          citations: ["compiler-lane"],
+          carrier_promotion_ref: "CAR-SCREENER-C01"
+        },
+        {
+          id: "KRC-102",
+          title: "Speculative Batch Retry Without Idempotency Key",
+          domain: "storage-replication",
+          author: "storage-lane",
+          hypothesis: "Speculative 15ms retry reduces tail write latency without exceeding 0.05% duplicate-commit rate.",
+          falsifying_command: "./sim_replication --fault-jitter=40ms --max-dup-pct=0.05",
+          metric_name: "duplicate_commit_pct",
+          direction: "lower_is_better",
+          baseline_value: 0.01,
+          kill_threshold: 0.05,
+          keep_target: 0.02,
+          observed_value: 0.19,
+          cost_usd: 5.10,
+          positive_control: {
+            description: "Zero-jitter link commits 10,000 records cleanly",
+            expected: "PASS",
+            observed: "PASS"
+          },
+          negative_control: {
+            description: "Injected dropped-ACK storm triggers duplicate detector",
+            expected: "FAIL",
+            observed: "FAIL"
+          },
+          citations: []
+        },
+        {
+          id: "KRC-103",
+          title: "Algebraic Row-Sum Reconciliation Before OCR Accept",
+          domain: "document-extraction",
+          author: "compiler-lane",
+          hypothesis: "Enforcing line-item + tax == total reconciliation raises exact field accuracy above 98.5% on distorted receipts.",
+          falsifying_command: "node verify_invoices.js --set=distorted_250 --min-accuracy=97.0",
+          metric_name: "exact_field_accuracy_pct",
+          direction: "higher_is_better",
+          baseline_value: 93.2,
+          kill_threshold: 96.0,
+          keep_target: 98.5,
+          observed_value: 99.1,
+          cost_usd: 4.20,
+          positive_control: {
+            description: "Balanced 3-row thermal receipt passes algebraic check",
+            expected: "PASS",
+            observed: "PASS"
+          },
+          negative_control: {
+            description: "Planted 1-digit OCR transposition ($155 vs $165) is rejected",
+            expected: "FAIL",
+            observed: "FAIL"
+          },
+          citations: ["verification-lane"],
+          carrier_promotion_ref: "CAR-ALGEBRAIC-01"
+        }
+      ],
+      research_notes: [
+        { id: "RN-01", author: "verification-lane", domain_tags: ["cache-invalidation", "quarantine"], failure_classes: ["FC-CACHE-02"], cited_authors: ["compiler-lane"] },
+        { id: "RN-02", author: "inference-lane", domain_tags: ["cache-invalidation"], failure_classes: ["FC-CACHE-02"], cited_authors: [] },
+        { id: "RN-03", author: "storage-lane", domain_tags: ["wal-compaction", "mutation-testing"], failure_classes: ["FC-ASSERT-03"], cited_authors: [] },
+        { id: "RN-04", author: "compiler-lane", domain_tags: ["mutation-testing", "algebraic-proof"], failure_classes: ["FC-SCHEMA-01", "FC-ASSERT-03"], cited_authors: ["verification-lane"] }
+      ],
+      spend_window: {
+        total_usd: 148.50,
+        window_hours: 48,
+        cache_break_events: 19,
+        cache_break_waste_usd: 27.90
+      },
+      closures: [
+        { id: "CL-01", lane: "verification-lane", cost_usd: 18.20, verified: true, fail_capable: true },
+        { id: "CL-02", lane: "compiler-lane", cost_usd: 22.40, verified: true, fail_capable: true },
+        { id: "CL-03", lane: "compiler-lane", cost_usd: 19.10, verified: true, fail_capable: true },
+        { id: "CL-04", lane: "storage-lane", cost_usd: 31.80, verified: true, fail_capable: true },
+        { id: "CL-05", lane: "inference-lane", cost_usd: 42.00, verified: true, fail_capable: false, self_confirming: true },
+        { id: "CL-06", lane: "verification-lane", cost_usd: 15.00, verified: true, fail_capable: true }
+      ]
+    };
+  }
+
+  return {
+    SCHEMA_LEDGER: SCHEMA_LEDGER,
+    SCHEMA_GRADE: SCHEMA_GRADE,
+    CSV_COLUMNS: CSV_COLUMNS,
+    sha256Hex: sha256Hex,
+    canonicalJson: canonicalJson,
+    clopperPearsonCI: clopperPearsonCI,
+    binomialCDF: binomialCDF,
+    poissonRateDropTest: poissonRateDropTest,
+    verifyCarrierDigest: verifyCarrierDigest,
+    evaluateWindowPacket: evaluateWindowPacket,
+    evaluateKillRuleCard: evaluateKillRuleCard,
+    computeCompoundingRadar: computeCompoundingRadar,
+    computeYieldTelemetry: computeYieldTelemetry,
+    exportCardsCSV: exportCardsCSV,
+    importCardsCSV: importCardsCSV,
+    evaluateLedger: evaluateLedger,
+    exportLedgerJSON: exportLedgerJSON,
+    importLedgerJSON: importLedgerJSON,
+    getSyntheticLedger: getSyntheticLedger
+  };
+});
+
+  </script>
+  <script>
+/* Crucible Dual-Edition Web Workbench Controller (crucible.web.v1) */
+(function () {
+  "use strict";
+
+  var Core = window.CrucibleCore;
+  var slot = document.documentElement.getAttribute("data-slot") || "b";
+  var isCommunity = slot === "a" || slot === "u" || slot === "__SLOT__";
+  var currentLedger = Core.getSyntheticLedger();
+
+  function el(id) {
+    return document.getElementById(id);
+  }
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function fmtPct(v, digits) {
+    if (typeof v !== "number" || !Number.isFinite(v)) return "—";
+    return v.toFixed(typeof digits === "number" ? digits : 1) + "%";
+  }
+
+  function fmtNum(v, digits) {
+    if (typeof v !== "number" || !Number.isFinite(v)) return "—";
+    return v.toFixed(typeof digits === "number" ? digits : 2);
+  }
+
+  function badgeClassForState(st) {
+    if (st === "GRADED_PASS" || st === "KEEP" || st === "VERIFIED") return "green";
+    if (st === "NEEDS_GRADING" || st === "INCONCLUSIVE" || st === "PENDING_MEASUREMENT") return "amber";
+    return "red";
+  }
+
+  function setStatus(msg) {
+    var jsonText = Core.exportLedgerJSON(currentLedger);
+    var parsed = JSON.parse(jsonText);
+    el("status-message").textContent = msg;
+    el("ledger-digest").textContent = "SHA-256: " + parsed.ledger_sha256.slice(0, 16) + "…";
+  }
+
+  function downloadBytes(filename, content, mime) {
+    var blob = new Blob([content], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+  }
+
+  function renderAll() {
+    var ev = Core.evaluateLedger(currentLedger);
+    el("ledger-title").textContent = ev.title;
+    var badge = el("edition-badge");
+    badge.textContent = ev.edition === "community-internal" ? "LOOPBACK LIVE" : "LOCAL-FIRST";
+    badge.className = "badge " + (ev.edition === "community-internal" ? "amber" : "green");
+
+    el("kpi-packets").textContent = String(ev.summary.packet_count);
+    el("kpi-packets-sub").textContent =
+      ev.summary.graded_pass_count + " pass · " + ev.summary.needs_grading_count + " awaiting grade";
+    el("kpi-drift").textContent = String(ev.summary.carrier_drift_count);
+    el("kpi-cards").textContent = String(ev.summary.card_count);
+    el("kpi-cards-sub").textContent =
+      ev.summary.keep_count + " KEEP · " + ev.summary.kill_count + " KILL · " + ev.summary.invalid_control_count + " INVALID";
+    el("kpi-citation").textContent = fmtPct(ev.summary.cross_citation_pct, 1);
+    el("kpi-citation-sub").textContent =
+      ev.radar.uncited_overlap_clusters.length + " uncited overlap cluster(s)";
+    el("kpi-yield").textContent = ev.summary.verified_closures_per_10_usd == null
+      ? "—"
+      : fmtNum(ev.summary.verified_closures_per_10_usd, 2);
+    el("kpi-yield-sub").textContent =
+      ev.yield_telemetry.verified_fail_capable_closures + " verified · " +
+      ev.yield_telemetry.rejected_self_confirming_closures + " proxy rejected";
+
+    renderInbox(ev);
+    renderCards(ev);
+    renderRadar(ev);
+    renderYield(ev);
+  }
+
+  function renderInbox(ev) {
+    var container = el("panel-inbox");
+    if (ev.packets.length === 0) {
+      container.innerHTML = '<div class="card"><p class="muted">No window packets loaded.</p></div>';
+      return;
+    }
+    var html = [];
+    for (var i = 0; i < ev.packets.length; i++) {
+      var pkt = ev.packets[i];
+      var rawPkt = currentLedger.window_packets[i] || {};
+      var c = pkt.carrier;
+      var precText = pkt.precision_95.point == null
+        ? "No graded flags yet"
+        : (fmtPct(pkt.precision_95.point * 100, 1) +
+           " (95% CI " + fmtPct(pkt.precision_95.lower * 100, 1) + "–" + fmtPct(pkt.precision_95.upper * 100, 1) + ")");
+      var dropText = pkt.recurrence_drop
+        ? ("Δ " + fmtPct(pkt.recurrence_drop.relative_drop_pct, 1) +
+           " (p = " + pkt.recurrence_drop.p_value_one_sided.toExponential(2) +
+           (pkt.recurrence_drop.significant_drop ? ", SIGNIFICANT DROP" : ", not yet significant") + ")")
+        : "—";
+
+      html.push('<article class="card">');
+      html.push('<div class="card-header">');
+      html.push('<div><h3>' + esc(pkt.window_id) + " · " + esc(rawPkt.title || pkt.class_id) + '</h3>');
+      html.push('<div class="meta-row"><span>Learner: <strong>' + esc(pkt.learner_id) + '</strong></span>');
+      html.push('<span>Evaluator: <input data-eval-idx="' + i + '" value="' + esc(pkt.evaluator_id) + '" style="width:140px;padding:2px 6px;border:1px solid #cbd5e1;border-radius:5px;"></span>');
+      html.push('<span>Precision: <strong>' + esc(precText) + '</strong></span>');
+      html.push('<span>Recurrence Drop: <strong>' + esc(dropText) + '</strong></span></div></div>');
+      html.push('<div><span class="badge ' + badgeClassForState(pkt.state) + '">' + esc(pkt.state) + '</span> ');
+      html.push('<button class="btn secondary small" data-export-grade="' + i + '" type="button">Export Checksummed Receipt</button></div>');
+      html.push('</div>');
+
+      html.push('<div class="code-line">Carrier <strong>' + esc(c.carrier_id) + '</strong> · ');
+      html.push('Recorded: ' + esc((c.recorded_sha256 || "none").slice(0, 16)) + '… · ');
+      html.push('Live: ' + esc((c.live_sha256 || "none").slice(0, 16)) + '… · ');
+      html.push('Status: <strong>' + esc(c.status) + '</strong>');
+      if (pkt.reasons.length > 0) {
+        html.push(' · Gate reasons: ' + esc(pkt.reasons.join(", ")));
+      }
+      html.push('</div>');
+
+      var flags = rawPkt.flagged_items || [];
+      var empties = rawPkt.empty_samples || [];
+      if (flags.length > 0 || empties.length > 0) {
+        html.push('<table class="item-table"><thead><tr><th>Kind</th><th>Item</th><th>Summary</th><th>Independent Grade</th></tr></thead><tbody>');
+        for (var f = 0; f < flags.length; f++) {
+          var fi = flags[f];
+          html.push('<tr><td>Flagged</td><td class="mono">' + esc(fi.id) + '</td><td>' + esc(fi.summary) + '</td><td>');
+          ["TP", "FP", "UNGRADED"].forEach(function (v) {
+            var cls = "btn secondary small" + (fi.verdict === v ? " active-verdict" : "");
+            html.push('<button type="button" class="' + cls + '" data-grade="flag" data-pkt="' + i + '" data-item="' + f + '" data-val="' + v + '">' + v + '</button> ');
+          });
+          html.push('</td></tr>');
+        }
+        for (var e = 0; e < empties.length; e++) {
+          var ei = empties[e];
+          html.push('<tr><td>Empty Audit</td><td class="mono">' + esc(ei.id) + '</td><td>' + esc(ei.summary) + '</td><td>');
+          ["TN", "FN", "UNGRADED"].forEach(function (v) {
+            var cls = "btn secondary small" + (ei.verdict === v ? " active-verdict" : "");
+            html.push('<button type="button" class="' + cls + '" data-grade="empty" data-pkt="' + i + '" data-item="' + e + '" data-val="' + v + '">' + v + '</button> ');
+          });
+          html.push('</td></tr>');
+        }
+        html.push('</tbody></table>');
+      }
+      html.push('</article>');
+    }
+    container.innerHTML = html.join("");
+  }
+
+  function renderCards(ev) {
+    var container = el("cards-list");
+    var html = [];
+    for (var i = 0; i < ev.cards.length; i++) {
+      var c = ev.cards[i];
+      var raw = currentLedger.kill_rule_cards[i] || {};
+      html.push('<article class="card">');
+      html.push('<div class="card-header"><div><h3>' + esc(c.id) + " · " + esc(c.title) + '</h3>');
+      html.push('<div class="meta-row"><span>Domain: <strong>' + esc(c.domain) + '</strong></span>');
+      html.push('<span>Author: <strong>' + esc(c.author) + '</strong></span>');
+      html.push('<span>Metric: <strong>' + esc(c.metric_name) + '</strong> (' + esc(c.direction) + ')</span>');
+      html.push('<span>Cost: <strong>$' + fmtNum(c.cost_usd, 2) + '</strong></span></div></div>');
+      html.push('<span class="badge ' + badgeClassForState(c.verdict) + '">' + esc(c.verdict) + '</span></div>');
+      html.push('<p style="margin:6px 0;font-size:0.9rem;">' + esc(c.hypothesis) + '</p>');
+      html.push('<div class="code-line">$ ' + esc(c.falsifying_command) + '</div>');
+      html.push('<div class="meta-row mono">');
+      html.push('<span>Baseline: ' + fmtNum(c.baseline_value, 2) + '</span>');
+      html.push('<span>Kill Threshold: ' + fmtNum(c.kill_threshold, 2) + '</span>');
+      html.push('<span>Keep Target: ' + fmtNum(c.keep_target, 2) + '</span>');
+      html.push('<span>Observed: <strong>' + fmtNum(c.observed_value, 2) + '</strong></span>');
+      html.push('<span>+Ctrl: ' + (c.positive_control_ok ? "PASS" : "RED") + '</span>');
+      html.push('<span>-Ctrl: ' + (c.negative_control_ok ? "FAIL-PROVEN" : "VACUOUS-RED") + '</span>');
+      if (raw.carrier_promotion_ref) {
+        html.push('<span>Promoted: ' + esc(raw.carrier_promotion_ref) + '</span>');
+      }
+      html.push('</div>');
+      if (c.reasons.length > 0) {
+        html.push('<p class="muted" style="color:var(--red);margin:6px 0 0;">Refusal reasons: ' + esc(c.reasons.join(", ")) + '</p>');
+      }
+      html.push('</article>');
+    }
+    container.innerHTML = html.join("");
+  }
+
+  function renderRadar(ev) {
+    var r = ev.radar;
+    var html = [];
+    html.push('<div class="card"><div class="card-header"><h2>Cross-Author Compounding &amp; Uncited Overlap Radar</h2>');
+    html.push('<span class="badge ' + (r.cross_citation_pct >= 25 ? "green" : "amber") + '">Cross-Citation ' + fmtPct(r.cross_citation_pct, 1) + '</span></div>');
+    html.push('<div class="meta-row"><span>Total Research Records: <strong>' + r.total_records + '</strong></span>');
+    html.push('<span>Citing Distinct Peer: <strong>' + r.records_citing_peer + '</strong></span>');
+    html.push('<span>Active Authors: <strong>' + r.active_authors + '</strong></span>');
+    html.push('<span>Top-2 Concentration: <strong>' + fmtPct(r.top2_share_pct, 1) + '</strong></span></div>');
+
+    if (r.uncited_overlap_clusters.length > 0) {
+      html.push('<h3 style="margin-top:14px;font-size:0.95rem;">Uncited Topic Overlaps (Duplicate-Work Prevention)</h3>');
+      html.push('<table class="item-table"><thead><tr><th>Shared Topic / Failure Class</th><th>Active Authors</th><th>Uncited Pairs</th></tr></thead><tbody>');
+      r.uncited_overlap_clusters.forEach(function (cl) {
+        var pairs = cl.unlinked_pairs.map(function (p) { return p[0] + " ↔ " + p[1]; }).join(", ");
+        html.push('<tr><td class="mono">' + esc(cl.topic) + '</td><td>' + esc(cl.authors.join(", ")) + '</td><td>' + esc(pairs) + '</td></tr>');
+      });
+      html.push('</tbody></table>');
+    } else {
+      html.push('<p class="muted">All shared topics carry mutual cross-author citations.</p>');
+    }
+    html.push('</div>');
+    el("panel-radar").innerHTML = html.join("");
+  }
+
+  function renderYield(ev) {
+    var y = ev.yield_telemetry;
+    var html = [];
+    html.push('<div class="card"><div class="card-header"><h2>Goodhart-Hardened Yield per Dollar &amp; Prompt-Cache Telemetry</h2>');
+    html.push('<span class="badge green">' + y.verified_fail_capable_closures + ' Fail-Capable Closures</span></div>');
+    html.push('<div class="meta-row"><span>Window Spend: <strong>$' + fmtNum(y.total_usd, 2) + '</strong> (' + fmtNum(y.window_hours, 1) + ' h)</span>');
+    html.push('<span>Burn Rate: <strong>$' + fmtNum(y.burn_usd_per_hour, 2) + '/h</strong></span>');
+    html.push('<span>Cache-Break Waste: <strong>$' + fmtNum(y.cache_break_waste_usd, 2) + '</strong> (' + fmtPct(y.cache_break_share_pct, 1) + ' across ' + y.cache_break_events + ' breaks)</span>');
+    html.push('<span>Cost / Verified Closure: <strong>' + (y.cost_per_verified_closure_usd == null ? "—" : "$" + fmtNum(y.cost_per_verified_closure_usd, 2)) + '</strong></span>');
+    html.push('<span>Rejected Self-Confirming Proxies: <strong>' + y.rejected_self_confirming_closures + '</strong></span></div>');
+
+    html.push('<table class="item-table"><thead><tr><th>Lane</th><th>Spend (USD)</th><th>Verified Fail-Capable</th><th>Rejected Proxy</th><th>Closures / $10</th><th>Rung-1 Gate Candidate</th></tr></thead><tbody>');
+    y.lanes.forEach(function (ln) {
+      html.push('<tr><td><strong>' + esc(ln.lane) + '</strong></td>');
+      html.push('<td class="mono">$' + fmtNum(ln.cost_usd, 2) + '</td>');
+      html.push('<td class="mono">' + ln.verified_closures + '</td>');
+      html.push('<td class="mono">' + ln.rejected_self_confirming + '</td>');
+      html.push('<td class="mono">' + (ln.closures_per_10_usd == null ? "—" : fmtNum(ln.closures_per_10_usd, 2)) + '</td>');
+      html.push('<td>' + (ln.promotion_candidate ? '<span class="badge amber">PROMOTE TO COMPILED GATE</span>' : '<span class="badge green">BALANCED</span>') + '</td></tr>');
+    });
+    html.push('</tbody></table></div>');
+    el("panel-yield").innerHTML = html.join("");
+  }
+
+  function loadCommunityLedger() {
+    renderAll();
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t.classList.contains("tab-btn")) {
+      var targetTab = t.getAttribute("data-tab");
+      document.querySelectorAll(".tab-btn").forEach(function (b) {
+        b.classList.toggle("active", b === t);
+      });
+      ["inbox", "cards", "radar", "yield"].forEach(function (name) {
+        el("panel-" + name).classList.toggle("hidden", name !== targetTab);
+      });
+      return;
+    }
+    if (t.hasAttribute("data-grade")) {
+      var kind = t.getAttribute("data-grade");
+      var pIdx = Number(t.getAttribute("data-pkt"));
+      var iIdx = Number(t.getAttribute("data-item"));
+      var val = t.getAttribute("data-val");
+      var pkt = currentLedger.window_packets[pIdx];
+      if (pkt) {
+        var arr = kind === "flag" ? pkt.flagged_items : pkt.empty_samples;
+        if (arr && arr[iIdx]) {
+          arr[iIdx].verdict = val;
+          renderAll();
+          setStatus("Updated " + pkt.window_id + " item grade to " + val + ".");
+        }
+      }
+      return;
+    }
+    if (t.hasAttribute("data-export-grade")) {
+      var idx = Number(t.getAttribute("data-export-grade"));
+      var receipt = Core.evaluateWindowPacket(currentLedger.window_packets[idx]);
+      downloadBytes(
+        "crucible-grade-" + (receipt.window_id || idx) + ".json",
+        JSON.stringify(receipt, null, 2) + "\n",
+        "application/json"
+      );
+      setStatus("Exported SHA-256 checksummed grade receipt (" + receipt.packet_sha256.slice(0, 16) + "…).");
+    }
+  });
+
+  document.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.hasAttribute("data-eval-idx")) {
+      var idx = Number(t.getAttribute("data-eval-idx"));
+      if (currentLedger.window_packets[idx]) {
+        currentLedger.window_packets[idx].evaluator_id = t.value.trim();
+        renderAll();
+        setStatus("Updated evaluator for " + currentLedger.window_packets[idx].window_id + ".");
+      }
+    }
+  });
+
+  el("form-new-card").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var fd = new FormData(e.target);
+    var card = {
+      id: String(fd.get("id") || "").trim(),
+      title: String(fd.get("title") || "").trim(),
+      domain: String(fd.get("domain") || "general").trim(),
+      author: String(fd.get("author") || "operator").trim(),
+      hypothesis: String(fd.get("hypothesis") || "").trim(),
+      falsifying_command: String(fd.get("falsifying_command") || "").trim(),
+      metric_name: String(fd.get("metric_name") || "metric").trim(),
+      direction: String(fd.get("direction") || "lower_is_better"),
+      baseline_value: Number(fd.get("baseline_value")),
+      kill_threshold: Number(fd.get("kill_threshold")),
+      keep_target: Number(fd.get("keep_target")),
+      observed_value: Number(fd.get("observed_value")),
+      cost_usd: 0,
+      positive_control: { description: String(fd.get("pos_desc") || ""), expected: "PASS", observed: "PASS" },
+      negative_control: { description: String(fd.get("neg_desc") || ""), expected: "FAIL", observed: String(fd.get("neg_obs") || "FAIL") },
+      citations: []
+    };
+    currentLedger.kill_rule_cards.unshift(card);
+    var evaluated = Core.evaluateKillRuleCard(card);
+    renderAll();
+    setStatus("Evaluated Kill-Rule Card " + card.id + " -> " + evaluated.verdict + ".");
+  });
+
+  el("btn-reset-synthetic").addEventListener("click", function () {
+    currentLedger = Core.getSyntheticLedger();
+    renderAll();
+    setStatus("Loaded built-in 100% synthetic zero-PII falsification ledger.");
+  });
+
+  el("btn-refresh-live").addEventListener("click", function () {
+    loadCommunityLedger(false);
+  });
+
+  el("btn-export-json").addEventListener("click", function () {
+    downloadBytes("crucible-ledger.json", Core.exportLedgerJSON(currentLedger), "application/json");
+    setStatus("Exported SHA-256 signed Crucible ledger JSON.");
+  });
+
+  el("btn-export-csv").addEventListener("click", function () {
+    downloadBytes("crucible-kill-rule-cards.csv", Core.exportCardsCSV(currentLedger.kill_rule_cards), "text/csv");
+    setStatus("Exported RFC-4180 Kill-Rule Cards CSV.");
+  });
+
+  el("file-import").addEventListener("change", function (e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var text = String(reader.result || "");
+        if (file.name.toLowerCase().endsWith(".csv")) {
+          var cards = Core.importCardsCSV(text);
+          currentLedger.kill_rule_cards = cards;
+          renderAll();
+          setStatus("Imported " + cards.length + " Kill-Rule Card(s) from CSV.");
+        } else {
+          currentLedger = Core.importLedgerJSON(text);
+          renderAll();
+          setStatus("Imported and verified signed JSON ledger (" + file.name + ").");
+        }
+      } catch (err) {
+        setStatus("Import refused: " + err.message);
+      }
+      e.target.value = "";
+    };
+    reader.readAsText(file);
+  });
+
+  renderAll();
+  setStatus("Ready — deterministic local statistical and falsification engine initialized.");
+  if (isCommunity) {
+    el("btn-refresh-live").classList.remove("hidden");
+    loadCommunityLedger(false);
+  }
+})();
+
+  </script>
+</body>
+</html>
