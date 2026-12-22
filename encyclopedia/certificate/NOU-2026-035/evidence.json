@@ -1,0 +1,151 @@
+{
+  "as_of": "2026-12-20",
+  "revision": "9d8d524213d01f3ad50661ffe687b31bb5a275c7",
+  "public": {
+    "concepts": 441,
+    "sections": 51,
+    "retired": 21,
+    "related": 1401,
+    "mentions": 383,
+    "omitted": {
+      "unknown": 78,
+      "self": 1,
+      "missing": 5
+    },
+    "registry": "ee210298823c1575997556c7969a3843df474ca45891cdaa453d923c65cc8858",
+    "compact_terms": 62,
+    "compact_body": "12b1588d511cc1d15d015cedb1b9602c854af274387722f7184edf35a96d7f7d",
+    "no_related": 40
+  },
+  "working": {
+    "concepts": 443,
+    "sections": 51,
+    "retired": 21,
+    "related": 1413,
+    "mentions": 383,
+    "omitted": {
+      "unknown": 78,
+      "self": 1,
+      "missing": 5
+    },
+    "registry": "58e9d6fdba405ebea3185a3ca520233dd5933fdf689e44ed2061e901c490f0ca",
+    "compact_terms": 62,
+    "compact_body": "12b1588d511cc1d15d015cedb1b9602c854af274387722f7184edf35a96d7f7d",
+    "no_related": 40
+  },
+  "change": {
+    "added": 2,
+    "removed": 0,
+    "edited": 3,
+    "same_compact_body": true,
+    "same_basis": false
+  },
+  "dimensions": [
+    {
+      "members": [
+        "canon",
+        "canon",
+        "canon"
+      ],
+      "name": "atmos",
+      "root": [
+        "canon",
+        "canon",
+        "canon"
+      ]
+    },
+    {
+      "members": [
+        "canon",
+        "canon",
+        "canon"
+      ],
+      "name": "common",
+      "root": [
+        "canon",
+        "canon",
+        "canon"
+      ]
+    },
+    {
+      "members": [
+        "canon",
+        "canon",
+        "own"
+      ],
+      "name": "mind",
+      "root": [
+        "canon",
+        "canon",
+        "own"
+      ]
+    },
+    {
+      "members": [
+        "canon",
+        "canon",
+        "own"
+      ],
+      "name": "work",
+      "root": [
+        "canon",
+        "canon",
+        "own"
+      ]
+    },
+    {
+      "members": [
+        "canon",
+        "own",
+        "own"
+      ],
+      "name": "domain",
+      "root": [
+        "canon",
+        "canon",
+        "own"
+      ]
+    },
+    {
+      "members": [
+        "canon",
+        "canon",
+        "own"
+      ],
+      "name": "bodig",
+      "root": [
+        "canon",
+        "canon",
+        "own"
+      ]
+    }
+  ],
+  "community": {
+    "members": 42,
+    "teams": 10,
+    "memberships": 74,
+    "directed": 164,
+    "self_references": 4
+  },
+  "limitations": "Dated comparison. The community figures are aggregate local observations. No private member IDs or record text are included.",
+  "example": [
+    {
+      "record": "A",
+      "kind": "appnote",
+      "exact": true,
+      "inclusive": true
+    },
+    {
+      "record": "B",
+      "kind": "flownote",
+      "exact": false,
+      "inclusive": true
+    },
+    {
+      "record": "C",
+      "kind": "texnote",
+      "exact": false,
+      "inclusive": false
+    }
+  ]
+}
