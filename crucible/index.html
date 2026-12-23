@@ -1096,9 +1096,19 @@ footer.foot {
     "negative_control_desc", "negative_control_obs", "verdict"
   ];
 
+  // A text that starts with = + - @ (or tab, CR) runs as a formula in a table program. One apostrophe goes before
+  // it, and before a text that already starts with apostrophes and then such a sign, so the import is exact.
+  var CSV_FORMULA_START = /^'*[=+\-@\t\r]/;
+  var CSV_FORMULA_GUARDED = /^'+[=+\-@\t\r]/;
+
+  function csvUnguard(s) {
+    return CSV_FORMULA_GUARDED.test(s) ? s.slice(1) : s;
+  }
+
   function csvEscape(val) {
     if (val === null || typeof val === "undefined") return "";
     var s = String(val);
+    if (typeof val !== "number" && CSV_FORMULA_START.test(s)) s = "'" + s;
     if (/[",\r\n]/.test(s)) {
       return '"' + s.replace(/"/g, '""') + '"';
     }
@@ -1199,28 +1209,28 @@ footer.foot {
         throw new Error("CSV row " + r + " column count mismatch");
       }
       var card = {
-        id: cols[0],
-        title: cols[1],
-        domain: cols[2],
-        author: cols[3],
-        hypothesis: cols[4],
-        falsifying_command: cols[5],
-        metric_name: cols[6],
-        direction: cols[7],
+        id: csvUnguard(cols[0]),
+        title: csvUnguard(cols[1]),
+        domain: csvUnguard(cols[2]),
+        author: csvUnguard(cols[3]),
+        hypothesis: csvUnguard(cols[4]),
+        falsifying_command: csvUnguard(cols[5]),
+        metric_name: csvUnguard(cols[6]),
+        direction: csvUnguard(cols[7]),
         baseline_value: parseOptionalNumber(cols[8]),
         kill_threshold: parseOptionalNumber(cols[9]),
         keep_target: parseOptionalNumber(cols[10]),
         observed_value: parseOptionalNumber(cols[11]),
         cost_usd: parseOptionalNumber(cols[12]) || 0,
         positive_control: {
-          description: cols[13],
+          description: csvUnguard(cols[13]),
           expected: "PASS",
-          observed: cols[14]
+          observed: csvUnguard(cols[14])
         },
         negative_control: {
-          description: cols[15],
+          description: csvUnguard(cols[15]),
           expected: "FAIL",
-          observed: cols[16]
+          observed: csvUnguard(cols[16])
         }
       };
       out.push(card);
@@ -1863,13 +1873,15 @@ footer.foot {
     setStatus("Loaded built-in 100% synthetic zero-PII falsification ledger.");
   });
 
-  el("btn-refresh-live").addEventListener("click", function () {
+  // The public edition has no reload button.
+  var refreshButton = el("btn-refresh-live");
+  if (refreshButton) refreshButton.addEventListener("click", function () {
     loadCommunityLedger(false);
   });
 
   el("btn-export-json").addEventListener("click", function () {
     downloadBytes("crucible-ledger.json", Core.exportLedgerJSON(currentLedger), "application/json");
-    setStatus("Exported SHA-256 signed Crucible ledger JSON.");
+    setStatus("Exported Crucible ledger JSON with a SHA-256 checksum.");
   });
 
   el("btn-export-csv").addEventListener("click", function () {
@@ -1890,9 +1902,12 @@ footer.foot {
           renderAll();
           setStatus("Imported " + cards.length + " Kill-Rule Card(s) from CSV.");
         } else {
-          currentLedger = Core.importLedgerJSON(text);
+          var imported = Core.importLedgerJSON(text);
+          currentLedger = imported;
           renderAll();
-          setStatus("Imported and verified signed JSON ledger (" + file.name + ").");
+          setStatus(imported.ledger_sha256
+            ? "Imported JSON ledger, and its SHA-256 checksum matches (" + file.name + ")."
+            : "Imported JSON ledger without a checksum; its content was not checked (" + file.name + ").");
         }
       } catch (err) {
         setStatus("Import refused: " + err.message);
@@ -1905,7 +1920,7 @@ footer.foot {
   renderAll();
   setStatus("Ready — deterministic local statistical and falsification engine initialized.");
   if (isCommunity) {
-    el("btn-refresh-live").classList.remove("hidden");
+    if (refreshButton) refreshButton.classList.remove("hidden");
     loadCommunityLedger(false);
   }
 })();
