@@ -229,41 +229,38 @@
   </section>
   <section class="policy-section" id="sax">
     <h2>SAX by Noumenica privacy policy</h2>
-    <p>This policy covers the Mac App Store edition of SAX by Noumenica (Data Not Collected).
-      Published by Noumenica (non-commercial personal project, Spain). SAX runs completely offline
-      inside Apple App Sandbox with zero network entitlements and makes zero network connections.
-      It does not collect, store, transmit, sell or share personal data, analytics, crash logs or
-      workspace contents.</p>
-    <p>SAX inspects only folders or optional companion JSON snapshots you explicitly select in
-      the macOS Open dialog, strictly read-only. It never modifies, renames or deletes files.
-      KeePass vault detection opens only <code>.kdbx</code> and <code>.kbd</code> files to read
-      their first 8 bytes (magic file header) and never decrypts vaults. Plaintext secret and key
-      detection checks filenames and POSIX modes only and never opens <code>.env</code>, key, PEM
-      or token files. MCP configuration checks never read or echo environment secrets. Copy Report,
-      Copy JSON, Copy Command and Share write only to the local macOS clipboard or Share Sheet
-      destination you explicitly choose.</p>
-    <p>Opening this policy loads the website in your browser. If you email
-      <a href="mailto:noument@nouments.com">noument&#64;nouments.com</a>, your message is used
-      solely to answer your inquiry (GDPR arts. 6(1)(b), 6(1)(f) and 6(1)(c) where applicable) and
-      is deleted on request or after routine cleanup. Under GDPR arts. 15&ndash;22 and Spain's
-      LOPDGDD, you may exercise rights of access, rectification, erasure, restriction, objection
-      or portability via <a href="mailto:noument@nouments.com">noument&#64;nouments.com</a>, and
-      you may lodge a complaint with the Spanish Data Protection Agency
-      (<a href="https://www.aepd.es">AEPD</a>). <a href="#sax-support">Contact SAX support</a>.</p>
+    <p>Offline Workspace &amp; AI-Agent Security Auditor for macOS (<code>com.nouments.sax</code>, v1.0.0)</p>
+    <p>Effective Date: 2026-12-19 · Last changed: 2026-12-23 · Published by Noumenica (non-commercial personal project, Spain). Contact: <a href="mailto:noument@nouments.com">noument&#64;nouments.com</a>.</p>
+    <h3>Privacy Policy — Data Not Collected</h3>
+    <p>SAX runs completely offline inside Apple App Sandbox. It does not collect, store, transmit, sell, or share personal data, analytics, crash logs, or workspace contents.</p>
+    <ul>
+      <li><strong>Zero network entitlements:</strong> The Mac App Store edition holds no network client or server entitlements and makes zero network connections.</li>
+      <li><strong>Strict user-selected folder scope:</strong> SAX inspects only folders or companion JSON snapshots you explicitly choose in the macOS Open dialog (<code>com.apple.security.app-sandbox</code> + <code>com.apple.security.files.user-selected.read-only</code>). Its bundled <code>PrivacyInfo.xcprivacy</code> declares zero tracking, zero collected data types, and file-timestamp API reason <code>3B52.1</code> for inspecting user-selected files.</li>
+      <li><strong>Read-only operation:</strong> SAX never modifies, renames, or deletes files. Suggested terminal commands are shown for you to review and run yourself.</li>
+      <li><strong>What SAX reads:</strong> For KeePass vault detection in sandbox mode, SAX opens only files or links with <code>.kdbx</code> or <code>.kdb</code> extensions and reads only the first 8 bytes. If such a link leads to another file inside the folder, SAX reads the first 8 bytes of that file. It never decrypts vaults. Plaintext secret and key detection checks only filenames and POSIX modes via <code>lstat(2)</code> and never opens <code>.env</code>, key, PEM, or token files. SAX reads the settings files of AI assistants and of Git. Such files can hold a password or key; SAX does not show, copy or send it. Of a start command SAX shows only the name of the program. If the folder has a risk register, SAX shows its entries, and the JSON report contains them. Reports and copied commands can contain full file paths, which can show your account name.</li>
+      <li><strong>Clipboard &amp; Share export:</strong> Clicking Copy Report, Copy JSON, Copy Command, or Share exports text strictly through the local macOS clipboard or Share Sheet destination you explicitly choose.</li>
+      <li><strong>Voluntary support email (GDPR / LOPDGDD):</strong> If you email <a href="mailto:noument@nouments.com">noument&#64;nouments.com</a>, your message is used solely to answer your inquiry (GDPR arts. 6(1)(b), 6(1)(f), and 6(1)(c) where applicable) and is deleted on request or after routine cleanup. Please do not attach secrets, keys, vaults, or sensitive personal data. Under GDPR arts. 15–22 and Spain's LOPDGDD, you may exercise rights of access, rectification, erasure, restriction, objection, or portability via <a href="mailto:noument@nouments.com">noument&#64;nouments.com</a>, and you may complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es">AEPD</a>).</li>
+    </ul>
+    <h3>Capability Boundary (App Sandbox vs. Companion Host Scans)</h3>
+    <ul>
+      <li><strong>Extended macOS ACLs, POSIX write bits &amp; symlink boundary hazards.</strong> Mac App Store Edition (App Sandbox): Live in-process scan of your selected folder. Optional Companion Snapshot Import: Displays host-wide trust-input summary with SHA-256 provenance.</li>
+      <li><strong>8-byte KeePass header check (<code>.kdbx</code>/<code>.kdb</code> files and links only) &amp; secret/key modes.</strong> Mac App Store Edition (App Sandbox): Live scan of your selected folder (never opens <code>.env</code>/key bodies). Optional Companion Snapshot Import: Displays host-wide vault &amp; credential hygiene summary.</li>
+      <li><strong>MCP server pinning, <code>bypassPermissions</code> settings &amp; Git hooks.</strong> Mac App Store Edition (App Sandbox): Live scan of <code>.mcp.json</code>, Cursor, VS Code, Claude, Codex &amp; Git repos in selected folder. Optional Companion Snapshot Import: Displays host-wide supply-chain &amp; live seat summary.</li>
+      <li><strong>OS-wide Firewall, SIP, FileVault, Gatekeeper, LaunchDaemons &amp; TCP listeners.</strong> Mac App Store Edition (App Sandbox): Not probed inside App Sandbox. Optional Companion Snapshot Import: Viewable read-only when you explicitly import a JSON snapshot (marked unverified until you check digests).</li>
+    </ul>
+    <p><a href="#sax-support">Contact SAX support</a>.</p>
   </section>
   <section class="policy-section" id="sax-support">
     <h2>SAX by Noumenica support</h2>
-    <p>Requires macOS 14.0 (Sonoma) or later on Apple Silicon or Intel (Universal 2). Choose a
-      workspace folder to run local read-only checks inside Apple App Sandbox, or open an optional
-      companion JSON snapshot read-only in Snapshot Inspector. SAX provides local read-only checks
-      without warranty of any kind; always review suggested terminal commands before executing
-      them. macOS, Finder, Apple App Sandbox, KeePass, Claude, Cursor, Visual Studio Code, Codex,
-      Docker and Git are trademarks of their respective owners; SAX is an independent tool not
-      affiliated with or endorsed by them.</p>
-    <p>For help or a privacy request, email <a href="mailto:noument@nouments.com">noument&#64;nouments.com</a>
-      with SAX in the subject. Include the app version, macOS version and what happened. Please do
-      not attach secrets, private keys, vaults or sensitive personal data.
-      <a href="#sax">Read the SAX privacy policy</a>.</p>
+    <p>For help or a privacy request, write to the support contact below with SAX in the subject.
+      Include the app version, macOS version and what happened.</p>
+    <ul>
+      <li><strong>Support Contact:</strong> <a href="mailto:noument@nouments.com">noument&#64;nouments.com</a> (do not attach secrets, private keys, or vaults)</li>
+      <li><strong>Requirements:</strong> macOS 14.0 (Sonoma) or later, Apple Silicon or Intel (Universal 2 binary)</li>
+      <li><strong>Informational Notice:</strong> SAX provides local read-only checks without warranty of any kind. Always review suggested terminal commands before executing them.</li>
+      <li><strong>Third-Party Trademarks:</strong> macOS, Finder, Apple App Sandbox, KeePass, Claude, Cursor, Visual Studio Code, Codex, Docker, and Git are trademarks of their respective owners. SAX is an independent tool not affiliated with or endorsed by them.</li>
+    </ul>
+    <p><a href="#sax">Read the SAX privacy policy</a>.</p>
   </section>
   <section class="policy-section" id="crucible">
     <h2>Crucible privacy policy</h2>
